@@ -1,16 +1,6 @@
 import React, { useState } from "react";
 import "../styles/Footer.css";
 
-import Logo from "../static/Home/brand-footer.webp";
-import Insta from "../static/Home/Insta.png";
-import Facebook from "../static/Home/Facebook.png";
-import Telefono from "../static/Home/telefono.png";
-import Whatsapp from "../static/Home/whatsapp.png";
-
-// NUEVOS
-import MailIcon from "../static/Home/Mail footer.png";
-import FlechaIcon from "../static/Home/flecha.png";
-
 export default function Footer() {
   const [email, setEmail] = useState("");
 
@@ -22,9 +12,11 @@ export default function Footer() {
   return (
     <footer className="cs-footer">
       <div className="cs-footer__wrap">
-        {/* Logo (más a la izquierda como Figma) */}
         <div className="cs-footer__brand">
-          <img className="cs-footer__logo" src={Logo} alt="Tu Marca" />
+          <span className="footer-wordmark" aria-label="Tu Marca">
+            <span className="footer-wordmark__mark">TM</span>
+            <span className="footer-wordmark__text">Tu Marca</span>
+          </span>
         </div>
 
         {/* Centro: Compañía + Atención */}
@@ -43,12 +35,12 @@ export default function Footer() {
 
               <div className="cs-footer__info">
                 <div className="cs-footer__contactRow">
-                  <img className="cs-footer__icon" src={Telefono} alt="Teléfono" />
+                  <span className="cs-footer__iconText" aria-hidden="true">TEL</span>
                   <span>+57 300 000 0000</span>
                 </div>
 
                 <div className="cs-footer__contactRow">
-                  <img className="cs-footer__icon" src={Whatsapp} alt="WhatsApp" />
+                  <span className="cs-footer__iconText" aria-hidden="true">WA</span>
                   <span>+57 300 000 0000</span>
                 </div>
 
@@ -77,7 +69,7 @@ export default function Footer() {
 
           {/* Input estilo figma con icono mail + flecha imagen */}
           <form className="cs-footer__newsletter" onSubmit={onSubmit}>
-            <img className="cs-footer__mailIcon" src={MailIcon} alt="Mail" />
+            <span className="cs-footer__mailIconText" aria-hidden="true">@</span>
             <input
               className="cs-footer__input"
               type="email"
@@ -87,7 +79,7 @@ export default function Footer() {
               aria-label="Ingresa tu correo"
             />
             <button className="cs-footer__send" type="submit" aria-label="Enviar">
-              <img className="cs-footer__sendIcon" src={FlechaIcon} alt="Enviar" />
+              <span className="cs-footer__sendIconText" aria-hidden="true">→</span>
             </button>
           </form>
 
@@ -95,11 +87,11 @@ export default function Footer() {
             <span className="cs-footer__socialText">SÍGUENOS:</span>
 
             <a className="cs-footer__socialBtn" href="https://instagram.com" target="_blank" rel="noreferrer">
-              <img src={Insta} alt="Instagram" />
+              <span aria-hidden="true">IG</span>
             </a>
 
             <a className="cs-footer__socialBtn" href="https://facebook.com" target="_blank" rel="noreferrer">
-              <img src={Facebook} alt="Facebook" />
+              <span aria-hidden="true">FB</span>
             </a>
           </div>
         </div>

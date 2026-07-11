@@ -31,7 +31,7 @@ function DashboardCard13() {
             </li>
             {/* Item */}
             <li className="flex px-2">
-              <div className="w-9 h-9 rounded-full shrink-0 bg-green-500 my-2 mr-3">
+              <div className="w-9 h-9 rounded-full shrink-0 bg-amber-500 my-2 mr-3">
                 <svg className="w-9 h-9 fill-current text-white" viewBox="0 0 36 36">
                   <path d="M18.3 11.3l-1.4 1.4 4.3 4.3H11v2h10.2l-4.3 4.3 1.4 1.4L25 18z" />
                 </svg>
@@ -40,14 +40,14 @@ function DashboardCard13() {
                 <div className="grow flex justify-between">
                   <div className="self-center"><a className="font-medium text-gray-800 hover:text-gray-900 dark:text-gray-100 dark:hover:text-white" href="#0">Cruip.com</a> Market Ltd 70 Wilson St London</div>
                   <div className="shrink-0 self-start ml-2">
-                    <span className="font-medium text-green-600">+249.88</span>
+                    <span className="font-medium text-amber-600">+249.88</span>
                   </div>
                 </div>
               </div>
             </li>
             {/* Item */}
             <li className="flex px-2">
-              <div className="w-9 h-9 rounded-full shrink-0 bg-green-500 my-2 mr-3">
+              <div className="w-9 h-9 rounded-full shrink-0 bg-amber-500 my-2 mr-3">
                 <svg className="w-9 h-9 fill-current text-white" viewBox="0 0 36 36">
                   <path d="M18.3 11.3l-1.4 1.4 4.3 4.3H11v2h10.2l-4.3 4.3 1.4 1.4L25 18z" />
                 </svg>
@@ -56,14 +56,14 @@ function DashboardCard13() {
                 <div className="grow flex justify-between">
                   <div className="self-center"><a className="font-medium text-gray-800 hover:text-gray-900 dark:text-gray-100 dark:hover:text-white" href="#0">Notion Labs Inc</a></div>
                   <div className="shrink-0 self-start ml-2">
-                    <span className="font-medium text-green-600">+99.99</span>
+                    <span className="font-medium text-amber-600">+99.99</span>
                   </div>
                 </div>
               </div>
             </li>
             {/* Item */}
             <li className="flex px-2">
-              <div className="w-9 h-9 rounded-full shrink-0 bg-green-500 my-2 mr-3">
+              <div className="w-9 h-9 rounded-full shrink-0 bg-amber-500 my-2 mr-3">
                 <svg className="w-9 h-9 fill-current text-white" viewBox="0 0 36 36">
                   <path d="M18.3 11.3l-1.4 1.4 4.3 4.3H11v2h10.2l-4.3 4.3 1.4 1.4L25 18z" />
                 </svg>
@@ -72,7 +72,7 @@ function DashboardCard13() {
                 <div className="grow flex justify-between">
                   <div className="self-center"><a className="font-medium text-gray-800 hover:text-gray-900 dark:text-gray-100 dark:hover:text-white" href="#0">Market Cap Ltd</a></div>
                   <div className="shrink-0 self-start ml-2">
-                    <span className="font-medium text-green-600">+1,200.88</span>
+                    <span className="font-medium text-amber-600">+1,200.88</span>
                   </div>
                 </div>
               </div>

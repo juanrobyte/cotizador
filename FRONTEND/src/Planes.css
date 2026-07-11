@@ -18,7 +18,7 @@
 .planesPage {
   min-height: 100vh;
   background: radial-gradient(1200px 500px at 50% 0%,
-      rgba(0, 183, 235, 0.22),
+      rgba(127, 29, 29, 0.22),
       rgba(255, 255, 255, 0) 55%),
     linear-gradient(180deg, #eaf7ff 0%, #f7fdff 35%, #f5fbff 100%);
   font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial;
@@ -29,8 +29,8 @@
   width: 100%;
   padding: 36px 0 22px;
   background:
-    radial-gradient(1200px 420px at 50% 0%, rgba(0, 183, 235, 0.45), rgba(0, 183, 235, 0) 60%),
-    linear-gradient(180deg, rgba(0, 183, 235, 0.06) 0%, rgba(0, 0, 0, 0) 100%);
+    radial-gradient(1200px 420px at 50% 0%, rgba(127, 29, 29, 0.45), rgba(127, 29, 29, 0) 60%),
+    linear-gradient(180deg, rgba(127, 29, 29, 0.06) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 .planesHeroInner {
@@ -47,7 +47,7 @@
 
 .heroBrand img {
   height: 34px;
-  filter: drop-shadow(0 8px 18px rgba(0, 183, 235, 0.20));
+  filter: drop-shadow(0 8px 18px rgba(127, 29, 29, 0.20));
 }
 
 .planesHero h1 {
@@ -100,13 +100,13 @@
   border-radius: 999px;
   border: 1px solid rgba(10, 62, 82, 0.25);
   background: rgba(255, 255, 255, 0.65);
-  box-shadow: 0 10px 30px rgba(0, 183, 235, 0.10);
+  box-shadow: 0 10px 30px rgba(127, 29, 29, 0.10);
   position: relative;
 }
 
 .planesStepper .step.isDone .dot {
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
-  border-color: rgba(0, 183, 235, 0.65);
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
+  border-color: rgba(127, 29, 29, 0.65);
 }
 
 .planesStepper .step.isDone .dot::after {
@@ -121,8 +121,8 @@
 }
 
 .planesStepper .step.isActive .dot {
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
-  border-color: rgba(0, 183, 235, 0.65);
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
+  border-color: rgba(127, 29, 29, 0.65);
 }
 
 .planesStepper .step.isActive .dot::after {
@@ -137,7 +137,7 @@
   width: 52px;
   height: 2px;
   border-radius: 2px;
-  background: rgba(0, 183, 235, 0.22);
+  background: rgba(127, 29, 29, 0.22);
 }
 
 /* Quote pill */
@@ -175,8 +175,8 @@
   border-radius: 12px;
   display: grid;
   place-items: center;
-  background: rgba(0, 183, 235, 0.10);
-  color: #007ea3;
+  background: rgba(127, 29, 29, 0.10);
+  color: #7f1d1d;
 }
 
 .pillText {
@@ -218,7 +218,7 @@
   background: rgba(255, 255, 255, 0.85);
   padding: 10px 14px;
   border-radius: 999px;
-  box-shadow: 0 10px 30px rgba(0, 183, 235, 0.12);
+  box-shadow: 0 10px 30px rgba(127, 29, 29, 0.12);
   cursor: pointer;
   font-weight: 800;
   color: #0a3e52;
@@ -230,7 +230,7 @@
 }
 
 .pillBtnSecondary {
-  background: rgba(0, 183, 235, 0.08);
+  background: rgba(127, 29, 29, 0.08);
 }
 
 .pillBtnIcon {
@@ -315,7 +315,7 @@
 }
 
 .filtersClearLink:hover {
-  background: rgba(0, 183, 235, 0.10);
+  background: rgba(127, 29, 29, 0.10);
 }
 
 .filtersGroup {
@@ -429,7 +429,7 @@
 .checkRow input {
   width: 18px;
   height: 18px;
-  accent-color: #00b7eb;
+  accent-color: #7f1d1d;
 }
 
 .filtersPrimaryBtn {
@@ -439,8 +439,8 @@
   padding: 14px 16px;
   font-weight: 900;
   color: white;
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
-  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.22);
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
+  box-shadow: 0 18px 40px rgba(127, 29, 29, 0.22);
   cursor: pointer;
 }
 
@@ -476,7 +476,7 @@
 
 .planBrand img {
   height: 36px;
-  filter: drop-shadow(0 10px 22px rgba(0, 183, 235, 0.18));
+  filter: drop-shadow(0 10px 22px rgba(127, 29, 29, 0.18));
 }
 
 .planBrandMeta {
@@ -512,7 +512,7 @@
   padding: 10px 12px;
   border-radius: 999px 0 0 999px;
   color: white;
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.90), rgba(0, 156, 200, 0.90));
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.90), rgba(29, 78, 216, 0.90));
 }
 
 .badgeRecommended img {
@@ -554,8 +554,8 @@
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: rgba(0, 183, 235, 0.10);
-  color: #007ea3;
+  background: rgba(127, 29, 29, 0.10);
+  color: #7f1d1d;
   font-weight: 900;
 }
 
@@ -619,8 +619,8 @@
   padding: 14px 24px;
   font-weight: 900;
   color: white;
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
-  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.20);
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
+  box-shadow: 0 18px 40px rgba(127, 29, 29, 0.20);
   cursor: pointer;
 }
 
@@ -635,7 +635,7 @@
 .compareToggle input {
   width: 18px;
   height: 18px;
-  accent-color: #00b7eb;
+  accent-color: #7f1d1d;
 }
 
 /* Compare bar bottom */
@@ -677,7 +677,7 @@
   width: 26px;
   height: 26px;
   border-radius: 999px;
-  background: rgba(0, 183, 235, 0.14);
+  background: rgba(127, 29, 29, 0.14);
   color: #0a3e52;
 }
 
@@ -707,7 +707,7 @@
   padding: 12px 18px;
   font-weight: 900;
   color: white;
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
   cursor: pointer;
 }
 
@@ -780,8 +780,8 @@
   padding: 14px 16px;
   font-weight: 900;
   color: white;
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
-  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.22);
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
+  box-shadow: 0 18px 40px rgba(127, 29, 29, 0.22);
   cursor: pointer;
 }
 
@@ -806,9 +806,9 @@
 }
 
 .compareTab.active {
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
   color: white;
-  border-color: rgba(0, 183, 235, 0.55);
+  border-color: rgba(127, 29, 29, 0.55);
 }
 
 .comparePlansTop {
@@ -848,7 +848,7 @@
   padding: 10px 14px;
   font-weight: 900;
   color: white;
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
   cursor: pointer;
   width: 100%;
 }
@@ -879,8 +879,8 @@
 }
 
 .compareCell {
-  background: rgba(0, 183, 235, 0.06);
-  border: 1px solid rgba(0, 183, 235, 0.10);
+  background: rgba(127, 29, 29, 0.06);
+  border: 1px solid rgba(127, 29, 29, 0.10);
   border-radius: 14px;
   padding: 10px;
   font-weight: 900;
@@ -1031,7 +1031,7 @@
   padding: 0.85em 1.2em;
   font-weight: 900;
   color: white;
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
   cursor: pointer;
   white-space: nowrap;
 }
@@ -1079,7 +1079,7 @@
   border: 1px solid rgba(255,255,255,0.85);
   display: grid;
   place-items: center;
-  box-shadow: 0 18px 44px rgba(0, 183, 235, 0.14);
+  box-shadow: 0 18px 44px rgba(127, 29, 29, 0.14);
 
   font-weight: 1000;
   font-size: 26px;
@@ -1151,8 +1151,8 @@
   justify-content:center;
   font-weight: 1000;
   color: white;
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
-  box-shadow: 0 10px 18px rgba(0, 183, 235, 0.25);
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
+  box-shadow: 0 10px 18px rgba(127, 29, 29, 0.25);
 }
 
 @media (max-width: 900px){
@@ -1180,7 +1180,7 @@
   border-radius: 999px;
   font-size: 0.8em;
   font-weight: 900;
-  background: rgba(0, 183, 235, 0.14);
+  background: rgba(127, 29, 29, 0.14);
   color: rgba(10, 62, 82, 0.85);
 }
 
@@ -1281,7 +1281,7 @@
   padding: 0.85em 1.2em;
   font-weight: 900;
   color: white;
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
   cursor: pointer;
 }
 
@@ -1345,9 +1345,9 @@
 }
 
 .pillBtnPrimary {
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
   color: white;
-  border-color: rgba(0, 183, 235, 0.35);
+  border-color: rgba(127, 29, 29, 0.35);
 }
 
 .quoteEditError {
@@ -1389,8 +1389,8 @@
   border-radius: 12px;
   display: grid;
   place-items: center;
-  background: rgba(0, 183, 235, 0.10);
-  color: #007ea3;
+  background: rgba(127, 29, 29, 0.10);
+  color: #7f1d1d;
   flex: 0 0 auto;
 }
 
@@ -1540,7 +1540,7 @@
 .pdPrice {
   font-family: "MontserratB";
   font-size: 20px;
-  color: rgba(0, 156, 200, 0.95);
+  color: rgba(29, 78, 216, 0.95);
 }
 
 .pdSubtitle {
@@ -1550,10 +1550,10 @@
 }
 
 .pdTab.active {
-  background: linear-gradient(180deg, #00b7eb 0%, #06a6d6 100%);
-  border: 1px solid rgba(0, 183, 235, 0.35);
+  background: linear-gradient(180deg, #7f1d1d 0%, #1d4ed8 100%);
+  border: 1px solid rgba(127, 29, 29, 0.35);
   color: #fff;
-  box-shadow: 0 14px 30px rgba(0, 183, 235, 0.24);
+  box-shadow: 0 14px 30px rgba(127, 29, 29, 0.24);
 }
 
 .pdBody {
@@ -1593,8 +1593,8 @@
   width: 40px;
   height: 40px;
   border-radius: 999px;
-  background: rgba(0, 183, 235, 0.12);
-  color: rgba(0, 126, 163, 1);
+  background: rgba(127, 29, 29, 0.12);
+  color: rgba(127, 29, 29, 1);
   display: grid;
   place-items: center;
   font-weight: 900;
@@ -1619,8 +1619,8 @@
 
 .pdValue.ok {
   color: white;
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
-  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.18);
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
+  box-shadow: 0 18px 40px rgba(127, 29, 29, 0.18);
 }
 
 .pdValue.no {
@@ -1676,8 +1676,8 @@
   padding: 14px 22px;
   font-weight: 900;
   color: white;
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
-  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.22);
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
+  box-shadow: 0 18px 40px rgba(127, 29, 29, 0.22);
   cursor: pointer;
   min-width: 160px;
 }
@@ -1752,8 +1752,8 @@
   gap: 18px;
   border-bottom: 1px solid rgba(10, 62, 82, 0.08);
   background:
-    radial-gradient(1200px 420px at 50% 0%, rgba(0, 183, 235, 0.22), rgba(0, 183, 235, 0) 62%),
-    linear-gradient(180deg, rgba(0, 183, 235, 0.06) 0%, rgba(255, 255, 255, 0) 100%);
+    radial-gradient(1200px 420px at 50% 0%, rgba(127, 29, 29, 0.22), rgba(127, 29, 29, 0) 62%),
+    linear-gradient(180deg, rgba(127, 29, 29, 0.06) 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 .pdBrand {
@@ -1764,7 +1764,7 @@
   border: 1px solid rgba(255, 255, 255, 0.85);
   display: grid;
   place-items: center;
-  box-shadow: 0 18px 44px rgba(0, 183, 235, 0.14);
+  box-shadow: 0 18px 44px rgba(127, 29, 29, 0.14);
   overflow: hidden;
   /* ✅ recorta cualquier overflow real */
   padding: 8px;
@@ -1888,7 +1888,7 @@
 
 .pcPlanLogo {
   height: 28px;
-  filter: drop-shadow(0 10px 22px rgba(0, 183, 235, 0.18));
+  filter: drop-shadow(0 10px 22px rgba(127, 29, 29, 0.18));
 }
 
 .pcPlanName {
@@ -1901,7 +1901,7 @@
 .pcPlanPrice {
   margin-top: 6px;
   font-weight: 900;
-  color: rgba(0, 156, 200, 0.95);
+  color: rgba(29, 78, 216, 0.95);
 }
 
 .pcPlanCta {
@@ -1912,8 +1912,8 @@
   padding: 14px 16px;
   font-weight: 900;
   color: #fff;
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
-  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.20);
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
+  box-shadow: 0 18px 40px rgba(127, 29, 29, 0.20);
   cursor: pointer;
 }
 
@@ -1943,8 +1943,8 @@
 }
 
 .pcCell {
-  background: rgba(0, 183, 235, 0.06);
-  border: 1px solid rgba(0, 183, 235, 0.10);
+  background: rgba(127, 29, 29, 0.06);
+  border: 1px solid rgba(127, 29, 29, 0.10);
   border-radius: 16px;
   padding: 12px;
   display: flex;
@@ -1959,7 +1959,7 @@
   border-radius: 999px;
   font-size: 0.82em;
   font-weight: 900;
-  background: rgba(0, 183, 235, 0.14);
+  background: rgba(127, 29, 29, 0.14);
   color: rgba(10, 62, 82, 0.85);
 }
 
@@ -2136,8 +2136,8 @@
   font-size: 12px;
   border-radius: 999px;
   padding: 8px 10px;
-  background: rgba(0, 157, 140, .12);
-  color: rgba(0, 120, 108, .95);
+  background: rgba(127, 29, 29, .12);
+  color: rgba(127, 29, 29, .95);
 }
 
 .asi-chipX{ margin-left: 6px; opacity: .7; }
@@ -2163,8 +2163,8 @@
   text-align: left;
 }
 
-.asi-item:hover{ background: rgba(0, 157, 140, .08); }
-.asi-item.is-active{ background: rgba(0, 157, 140, .14); }
+.asi-item:hover{ background: rgba(127, 29, 29, .08); }
+.asi-item.is-active{ background: rgba(127, 29, 29, .14); }
 
 .asi-itemLabel{
   font-weight: 900;
@@ -2221,7 +2221,7 @@
   border-radius: 12px;
   background: var(--c-accent);
   color: #fff;
-  box-shadow: 0 10px 20px rgba(0,157,140,.22);
+  box-shadow: 0 10px 20px rgba(127,29,29,.22);
 }
 
 /* Mobile overlay (transparente) */

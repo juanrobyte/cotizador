@@ -19,11 +19,6 @@ import {
   FaMapMarkedAlt,
 } from "react-icons/fa";
 
-import heroTravel from "./static/hero-travel-team.webp";
-import diff1 from "./static/team-1.webp";
-import diff2 from "./static/team-2.webp";
-import diff3 from "./static/team-3.webp";
-
 export default function Conocenos() {
   const navigate = useNavigate();
 
@@ -52,7 +47,7 @@ export default function Conocenos() {
           </div>
 
           <div className="about-wideHero__media">
-            <img src={heroTravel} alt="Equipo de viajeros revisando una ruta" loading="lazy" />
+            <div className="about-placeholderVisual"><strong>Tu Marca</strong><span>Experiencia digital white label</span></div>
           </div>
         </section>
 
@@ -117,12 +112,12 @@ export default function Conocenos() {
           </div>
           <div className="about-differenceWide__grid">
             {[
-              { img: diff1, title: "Hablamos claro", text: "Traducimos las condiciones en información práctica para elegir." },
-              { img: diff2, title: "Comparamos contigo", text: "Mostramos opciones para balancear precio, cobertura y alcance." },
-              { img: diff3, title: "Cerramos el ciclo", text: "La compra termina con voucher emitido y validación disponible." },
+              { code: "01", title: "Hablamos claro", text: "Traducimos las condiciones en información práctica para elegir." },
+              { code: "02", title: "Comparamos contigo", text: "Mostramos opciones para balancear precio, cobertura y alcance." },
+              { code: "03", title: "Cerramos el ciclo", text: "La compra termina con voucher emitido y validación disponible." },
             ].map((card) => (
               <article key={card.title}>
-                <img src={card.img} alt={card.title} loading="lazy" />
+                <span className="about-cardCode">{card.code}</span>
                 <div>
                   <h3>{card.title}</h3>
                   <p>{card.text}</p>

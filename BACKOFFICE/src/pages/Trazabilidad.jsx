@@ -182,7 +182,7 @@ function StatCard({ label, value, hint }) {
   );
 }
 
-function SimpleChart({ type = "bar", labels = [], values = [], color = "#0aa394" }) {
+function SimpleChart({ type = "bar", labels = [], values = [], color = "#7f1d1d" }) {
   const ref = useRef(null);
   const chartRef = useRef(null);
 
@@ -249,7 +249,7 @@ function TimelineModal({ open, onClose, detail, loading }) {
                 </div>
                 <div className="text-xs text-gray-500">{fmtDate(event.created_at)}</div>
               </div>
-              <div className="mt-1 text-sm text-teal-700 dark:text-teal-300">{stepLabel(event.step)}</div>
+              <div className="mt-1 text-sm text-amber-700 dark:text-amber-300">{stepLabel(event.step)}</div>
               {details.length ? (
                 <div className="mt-3 grid gap-2 rounded-xl bg-white p-3 text-xs text-gray-600 dark:bg-gray-900 dark:text-gray-300 sm:grid-cols-2">
                   {details.map(([key, value]) => (
@@ -339,13 +339,13 @@ export default function Trazabilidad() {
           <div className="mx-auto w-full max-w-9xl px-4 py-8 sm:px-6 lg:px-8">
             <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
-                <span className="inline-flex rounded-full bg-teal-500/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-300">Analíticas propias</span>
+                <span className="inline-flex rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-300">Analíticas propias</span>
                 <h1 className="mt-3 text-2xl font-black text-gray-900 dark:text-white md:text-3xl">Trazabilidad de usuarios</h1>
                 <p className="text-sm text-gray-500 dark:text-gray-400">Embudo, abandono y eventos de cotización.</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 {[7, 30, 90].map((d) => (
-                  <button key={d} className={`rounded-xl px-4 py-2 text-sm font-bold ${days === d ? "bg-teal-600 text-white" : "bg-white text-gray-700 dark:bg-gray-900 dark:text-gray-200"}`} onClick={() => setDays(d)}>{d} días</button>
+                  <button key={d} className={`rounded-xl px-4 py-2 text-sm font-bold ${days === d ? "bg-amber-600 text-white" : "bg-white text-gray-700 dark:bg-gray-900 dark:text-gray-200"}`} onClick={() => setDays(d)}>{d} días</button>
                 ))}
                 <button className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white" onClick={() => load(1)} disabled={loading}>{loading ? "Cargando..." : "Actualizar"}</button>
               </div>
@@ -380,7 +380,7 @@ export default function Trazabilidad() {
                 {events.map((event) => (
                   <div key={event.event_name} className="rounded-xl bg-slate-50 p-4 dark:bg-gray-950">
                     <div className="text-sm font-bold text-gray-900 dark:text-white">{eventLabel(event.event_name)}</div>
-                    <div className="mt-2 text-2xl font-black text-teal-600 dark:text-teal-300">{event.total}</div>
+                    <div className="mt-2 text-2xl font-black text-amber-600 dark:text-amber-300">{event.total}</div>
                   </div>
                 ))}
               </div>
@@ -394,7 +394,7 @@ export default function Trazabilidad() {
                 </div>
                 <div className="flex gap-2">
                   <input className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-950 dark:text-white" placeholder="Buscar cotización o IP" value={q} onChange={(e) => setQ(e.target.value)} />
-                  <button className="rounded-xl bg-teal-600 px-4 py-2 text-sm font-bold text-white" onClick={() => load(1)}>Buscar</button>
+                  <button className="rounded-xl bg-amber-600 px-4 py-2 text-sm font-bold text-white" onClick={() => load(1)}>Buscar</button>
                 </div>
               </div>
               <div className="overflow-x-auto">
@@ -408,7 +408,7 @@ export default function Trazabilidad() {
                     {sessions.map((session) => (
                       <tr key={session.id} className="hover:bg-slate-50 dark:hover:bg-gray-950/60">
                         <td className="px-5 py-4 text-sm text-gray-700 dark:text-gray-200">{session.cotizacion_id || '-'}</td>
-                        <td className="px-5 py-4"><span className="rounded-full bg-teal-50 px-2 py-1 text-xs font-bold text-teal-700 dark:bg-teal-900/20 dark:text-teal-200">{statusLabel(session.status)}</span></td>
+                        <td className="px-5 py-4"><span className="rounded-full bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700 dark:bg-amber-900/20 dark:text-amber-200">{statusLabel(session.status)}</span></td>
                         <td className="px-5 py-4 text-sm text-gray-600 dark:text-gray-300">{stepLabel(session.current_step)}</td>
                         <td className="px-5 py-4 text-sm text-gray-600 dark:text-gray-300">{session.ip_address || '-'}</td>
                         <td className="px-5 py-4 text-sm text-gray-600 dark:text-gray-300">{session.source || session.referrer || '-'}</td>

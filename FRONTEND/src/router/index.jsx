@@ -11,7 +11,6 @@ import Blog from "../Blog";
 import Terms from "../Terms";
 import PrivacyPolicy from "../PrivacyPolicy";
 import Products from "../Productos";
-import App from "../App";
 import Viajeros from "../Viajeros";
 import Pagos from "../Pagos";
 import Gracias from "../Gracias";
@@ -70,10 +69,6 @@ export const router = createBrowserRouter([
       {
         path: "/productos",
         element: <Products />,
-      },
-      {
-        path: "/Testing",
-        element: <App />,
       },
       {
         path: "/Viajeros",

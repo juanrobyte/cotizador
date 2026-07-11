@@ -366,7 +366,7 @@ function StatusBadge({ value }) {
     <span
       className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold ${
         active
-          ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-200"
+          ? "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-200"
           : "bg-gray-100 text-gray-700 dark:bg-gray-700/40 dark:text-gray-200"
       }`}
     >
@@ -1564,7 +1564,7 @@ export default function Cotizaciones() {
                             </button>
 
                             <Link
-                              className="inline-flex items-center justify-center h-9 px-3 rounded-lg border border-teal-200 dark:border-teal-900/40 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-900/20 transition text-xs font-bold"
+                              className="inline-flex items-center justify-center h-9 px-3 rounded-lg border border-amber-200 dark:border-amber-900/40 text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-900/20 transition text-xs font-bold"
                               to={getStepPath(c)}
                             >
                               Continuar

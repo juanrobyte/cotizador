@@ -48,7 +48,7 @@ export function getStepPath(c = {}) {
 export function statusBadgeClass(status) {
   const s = String(status || "").toLowerCase();
   if (s.includes("complet") || s.includes("confirm") || s.includes("enviado")) {
-    return "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-200";
+    return "bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-200";
   }
   if (s.includes("pendiente") || s.includes("faltan") || s.includes("listo")) {
     return "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-200";

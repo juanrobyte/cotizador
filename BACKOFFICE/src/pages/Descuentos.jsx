@@ -78,7 +78,7 @@ function chipClass(active) {
   return [
     "inline-flex items-center justify-center rounded-full px-3 py-1 text-xs font-semibold border",
     active
-      ? "bg-emerald-200/70 text-emerald-900 border-emerald-300 dark:bg-emerald-900/30 dark:text-emerald-200 dark:border-emerald-700/60"
+      ? "bg-rose-200/70 text-rose-900 border-rose-300 dark:bg-rose-900/30 dark:text-rose-200 dark:border-rose-700/60"
       : "bg-slate-200/70 text-slate-900 border-slate-300 dark:bg-gray-700/40 dark:text-gray-200 dark:border-gray-600/60",
   ].join(" ");
 }

@@ -175,12 +175,15 @@ export default function HomePromoCarousel({
               style={{ flexBasis: `${100 / perView}%` }}
             >
               <div className="promoCarousel-card">
-                <img
-                  src={s.src}
-                  alt={s.alt || `Banner ${idx + 1}`}
-                  className="promoCarousel-img"
-                  draggable="false"
-                />
+                {s.src ? (
+                  <img src={s.src} alt={s.alt || `Banner ${idx + 1}`} className="promoCarousel-img" draggable="false" />
+                ) : (
+                  <div className="promoCarousel-copy">
+                    <span>{s.kicker || "Tu Marca"}</span>
+                    <strong>{s.title}</strong>
+                    <p>{s.body}</p>
+                  </div>
+                )}
               </div>
             </div>
           ))}

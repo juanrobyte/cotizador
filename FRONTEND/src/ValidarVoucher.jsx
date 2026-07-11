@@ -10,7 +10,7 @@ import { FiDownload, FiHash, FiInfo, FiSearch, FiX, FiXCircle } from "react-icon
 import Navbar from "./components/Navbar";
 import { trackEvent } from "./services/tracking";
 import { createPortal } from "react-dom";
-import csColor from "./static/brand-mark-color.png";
+import csColor from "./brand";
 
 export default function ValidarVoucher() {
   const [menuVisible, setMenuVisible] = useState(false);

@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import logo from "../favicon.svg";
 
 const itemBase =
   "group relative flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-all duration-200 select-none";
@@ -26,8 +25,8 @@ function getIconWrapClass(isActive) {
     iconWrapBase,
 
     isActive
-      ? "border-teal-300 bg-teal-500/10 shadow-[0_12px_30px_-20px_rgba(0,157,140,.9)]"
-      : "border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900/40 group-hover:border-teal-300",
+      ? "border-amber-300 bg-amber-500/10 shadow-[0_12px_30px_-20px_rgba(127,29,29,.9)]"
+      : "border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900/40 group-hover:border-amber-300",
   ].join(" ");
 }
 
@@ -38,8 +37,8 @@ function getIconClass(isActive) {
     "fill-none",
 
     // INACTIVO: negro en light, blanco en dark
-    !isActive ? "text-gray-700 dark:text-gray-200" : "text-teal-600 dark:text-teal-300",
-    !isActive ? "group-hover:text-teal-600 dark:group-hover:text-teal-300" : "",
+    !isActive ? "text-gray-700 dark:text-gray-200" : "text-amber-600 dark:text-amber-300",
+    !isActive ? "group-hover:text-amber-600 dark:group-hover:text-amber-300" : "",
   ].join(" ");
 }
 function Sidebar({ sidebarOpen, setSidebarOpen, variant = "default" }) {
@@ -133,12 +132,12 @@ function Sidebar({ sidebarOpen, setSidebarOpen, variant = "default" }) {
 
           {/* Logo */}
           <NavLink end to="/" className="flex items-center gap-3">
-            <img src={logo} alt="Tu Marca" height={30} width={30} />
+            <span className="wl-sidebar-logo" aria-hidden="true">TM</span>
             <div className="leading-tight">
               <h1 className="text-base font-black text-gray-900 dark:text-gray-100">
                 Tu Marca
               </h1>
-              <span className="block text-[11px] font-bold tracking-[0.16em] text-teal-600 dark:text-teal-300">
+              <span className="block text-[11px] font-bold tracking-[0.16em] text-amber-600 dark:text-amber-300">
                 BACKOFFICE
               </span>
             </div>

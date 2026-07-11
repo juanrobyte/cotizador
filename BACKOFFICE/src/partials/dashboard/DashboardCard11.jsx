@@ -36,8 +36,8 @@ function DashboardCard11() {
       {
         label: 'The product doesn’t look as advertised',
         data: [65],
-        backgroundColor: getCssVariable('--color-green-500'),
-        hoverBackgroundColor: getCssVariable('--color-green-600'),
+        backgroundColor: getCssVariable('--color-amber-500'),
+        hoverBackgroundColor: getCssVariable('--color-amber-600'),
         barPercentage: 1,
         categoryPercentage: 1,
       },

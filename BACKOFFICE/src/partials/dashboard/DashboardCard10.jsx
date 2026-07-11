@@ -96,7 +96,7 @@ function DashboardCard10() {
                         <div className="text-left">{customer.email}</div>
                       </td>
                       <td className="p-2 whitespace-nowrap">
-                        <div className="text-left font-medium text-green-500">{customer.spent}</div>
+                        <div className="text-left font-medium text-amber-500">{customer.spent}</div>
                       </td>
                       <td className="p-2 whitespace-nowrap">
                         <div className="text-lg text-center">{customer.location}</div>

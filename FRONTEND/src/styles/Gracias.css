@@ -10,11 +10,11 @@
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  background: rgba(0, 157, 140, 0.12);
+  background: rgba(127, 29, 29, 0.12);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: rgba(0, 157, 140, 0.95);
+  color: rgba(127, 29, 29, 0.95);
   font-size: 20px;
 }
 
@@ -49,7 +49,7 @@
 }
 
 .gx-v.is-ok {
-  color: rgba(0, 157, 140, 0.95);
+  color: rgba(127, 29, 29, 0.95);
 }
 
 .gx-v.is-warn {
@@ -66,7 +66,7 @@
 .gx-sentOk {
   font-size: 13px;
   font-weight: 900;
-  color: rgba(0, 157, 140, 0.95);
+  color: rgba(127, 29, 29, 0.95);
 }
 
 .gx-sentErr {
@@ -158,10 +158,10 @@
   background: rgba(255, 255, 255, 0.96);
 }
 
-/* Focus teal igual al "Pago aprobado" / icono de check */
+/* Focus de marca igual al estado "Pago aprobado" */
 #Gracias-seccion .vx-input:focus {
-  border-color: rgba(0, 157, 140, 0.45);
-  box-shadow: 0 0 0 4px rgba(0, 157, 140, 0.12);
+  border-color: rgba(127, 29, 29, 0.45);
+  box-shadow: 0 0 0 4px rgba(127, 29, 29, 0.12);
   background: rgba(255, 255, 255, 1);
 }
 

@@ -15,8 +15,8 @@
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  background: rgba(0, 157, 140, 0.12);
-  color: rgba(0, 157, 140, 0.95);
+  background: rgba(127, 29, 29, 0.12);
+  color: rgba(127, 29, 29, 0.95);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -50,7 +50,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: rgba(0, 157, 140, 0.95);
+  color: rgba(127, 29, 29, 0.95);
   font-weight: 900;
 }
 
@@ -99,8 +99,8 @@
 }
 
 .vv-result.is-ok {
-  border-color: rgba(0, 157, 140, 0.35);
-  background: rgba(0, 157, 140, 0.06);
+  border-color: rgba(127, 29, 29, 0.35);
+  background: rgba(127, 29, 29, 0.06);
 }
 
 .vv-result.is-bad {
@@ -165,11 +165,11 @@
   align-items: center;
   padding: 14px;
   border-radius: 18px;
-  border: 1px solid rgba(0, 157, 140, 0.18);
+  border: 1px solid rgba(127, 29, 29, 0.18);
   background:
     radial-gradient(circle at 94% 12%, rgba(84, 199, 223, 0.16), transparent 28%),
     linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(235, 251, 249, 0.82));
-  box-shadow: 0 12px 28px rgba(0, 157, 140, 0.08);
+  box-shadow: 0 12px 28px rgba(127, 29, 29, 0.08);
 }
 
 .vv-downloadIcon {
@@ -179,8 +179,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 14px;
-  background: rgba(0, 157, 140, 0.12);
-  color: #08766d;
+  background: rgba(127, 29, 29, 0.12);
+  color: #7f1d1d;
   font-size: 21px;
 }
 
@@ -210,13 +210,13 @@
   min-height: 38px;
   padding: 0 14px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #009d8c, #1478a8);
+  background: linear-gradient(135deg, #7f1d1d, #1d4ed8);
   color: #fff;
   font-size: 12px;
   font-weight: 950;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 10px 22px rgba(0, 157, 140, 0.18);
+  box-shadow: 0 10px 22px rgba(127, 29, 29, 0.18);
 }
 
 .vv-downloadBtn:hover {
@@ -402,8 +402,8 @@
   gap: 18px;
   border-bottom: 1px solid rgba(10, 62, 82, 0.08);
   background:
-    radial-gradient(1200px 420px at 50% 0%, rgba(0, 183, 235, 0.22), rgba(0, 183, 235, 0) 62%),
-    linear-gradient(180deg, rgba(0, 183, 235, 0.06) 0%, rgba(255, 255, 255, 0) 100%);
+    radial-gradient(1200px 420px at 50% 0%, rgba(127, 29, 29, 0.22), rgba(127, 29, 29, 0) 62%),
+    linear-gradient(180deg, rgba(127, 29, 29, 0.06) 0%, rgba(255, 255, 255, 0) 100%);
 }
 .pdBrand{
   width: 66px;
@@ -413,7 +413,7 @@
   border: 1px solid rgba(255, 255, 255, 0.85);
   display: grid;
   place-items: center;
-  box-shadow: 0 18px 44px rgba(0, 183, 235, 0.14);
+  box-shadow: 0 18px 44px rgba(127, 29, 29, 0.14);
   overflow: hidden;
   padding: 8px;
   flex: 0 0 auto;
@@ -450,10 +450,10 @@
   cursor:pointer;
 }
 .pdTab.active{
-  background: linear-gradient(180deg, #00b7eb 0%, #06a6d6 100%);
-  border: 1px solid rgba(0, 183, 235, 0.35);
+  background: linear-gradient(180deg, #7f1d1d 0%, #1d4ed8 100%);
+  border: 1px solid rgba(127, 29, 29, 0.35);
   color: #fff;
-  box-shadow: 0 14px 30px rgba(0, 183, 235, 0.24);
+  box-shadow: 0 14px 30px rgba(127, 29, 29, 0.24);
 }
 
 .pdBody{ padding: 12px 16px; overflow:auto; flex:1; min-height:0; }
@@ -474,8 +474,8 @@
   width: 40px;
   height: 40px;
   border-radius: 999px;
-  background: rgba(0, 183, 235, 0.12);
-  color: rgba(0, 126, 163, 1);
+  background: rgba(127, 29, 29, 0.12);
+  color: rgba(127, 29, 29, 1);
   display:grid;
   place-items:center;
   font-weight: 900;
@@ -490,8 +490,8 @@
 }
 .pdValue.ok{
   color:white;
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
-  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.18);
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
+  box-shadow: 0 18px 40px rgba(127, 29, 29, 0.18);
 }
 .pdValue.no{
   color: rgba(10, 62, 82, 0.65);
@@ -521,8 +521,8 @@
   padding: 14px 22px;
   font-weight: 900;
   color:white;
-  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
-  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.22);
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.95), rgba(29, 78, 216, 0.95));
+  box-shadow: 0 18px 40px rgba(127, 29, 29, 0.22);
   cursor:pointer;
   min-width: 160px;
 }

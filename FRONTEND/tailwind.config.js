@@ -6,8 +6,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#009C8C",
-        secondary: "#008DC7",
+        primary: "#7f1d1d",
+        secondary: "#1d4ed8",
       },
       borderRadius: {
         xl2: "2rem",

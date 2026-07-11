@@ -115,8 +115,8 @@ function RealtimeChart({
       chartDeviation.current.style.backgroundColor = adjustColorOpacity(getCssVariable('--color-red-500'), 0.2);
       chartDeviation.current.style.color = getCssVariable('--color-red-700');
     } else {
-      chartDeviation.current.style.backgroundColor = adjustColorOpacity(getCssVariable('--color-green-500'), 0.2);
-      chartDeviation.current.style.color = getCssVariable('--color-green-700');
+      chartDeviation.current.style.backgroundColor = adjustColorOpacity(getCssVariable('--color-amber-500'), 0.2);
+      chartDeviation.current.style.color = getCssVariable('--color-amber-700');
     }
     chartDeviation.current.innerHTML = `${diff > 0 ? '+' : ''}${diff.toFixed(2)}%`;
   }, [data]);

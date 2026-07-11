@@ -1,9 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "../styles/Navbar.css";
 
-// Ajusta tu ruta real del logo (usa el que ya tienes)
-import logo from "../static/brand-logo.webp";
-
 const Navbar = ({
   // Soporta modo controlado (si ya lo manejas desde arriba)
   menuVisible,
@@ -81,14 +78,11 @@ const Navbar = ({
       }`}
     >
       <div className="cs-navbar__inner">
-        {/* Logo */}
         <a className="cs-navbar__brand" href="/" aria-label="Inicio">
-          <img
-            className="cs-navbar__logo"
-            src={logo}
-            alt="Logo"
-            draggable={false}
-          />
+          <span className="brand-wordmark" aria-label="Tu Marca">
+            <span className="brand-wordmark__mark">TM</span>
+            <span className="brand-wordmark__text">Tu Marca</span>
+          </span>
         </a>
 
         {/* Acciones */}
@@ -132,12 +126,10 @@ const Navbar = ({
                   onClick={closeMenu}
                   aria-label="Ir al inicio"
                 >
-                  <img
-                    src={logo}
-                    alt="Inicio"
-                    className="cs-dd__homeLogo"
-                    draggable={false}
-                  />
+                  <span className="brand-wordmark brand-wordmark--mini" aria-label="Tu Marca">
+                    <span className="brand-wordmark__mark">TM</span>
+                    <span className="brand-wordmark__text">Tu Marca</span>
+                  </span>
                 </a>
 
                 <button

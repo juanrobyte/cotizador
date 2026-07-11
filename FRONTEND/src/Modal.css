@@ -88,12 +88,12 @@
     line-height: normal!important;
 }
 .namePlan{
-    color: #009C8C;
+    color: #7f1d1d;
     font-family: 'MontserratB';
     font-size: 32px;
 }
 .pricePlan{
-    color:#008DC7;
+    color:#1d4ed8;
     font-size: 32px;
     font-family: 'MontserratB';
 }
@@ -101,7 +101,7 @@
     font-family: 'Montserrat';
     font-size: 26px;
     font-weight: 600;
-    color: #009C8C;
+    color: #7f1d1d;
 }
 .headerText{
     display: flex;
@@ -192,7 +192,7 @@
     justify-content: center;
     align-items: center;
     padding: 10px 10px;
-    border: 1px solid #009c8c;
+    border: 1px solid #7f1d1d;
     border-radius: 25px;
     min-height: 13.125rem;
 }
@@ -213,7 +213,7 @@
     font-weight: 700;
     line-height: 29.26px;
     text-align: left;
-    color: #009C8C; 
+    color: #7f1d1d; 
 }
 .sliderex .slick-arrow{
     width: 50px !important;
@@ -256,7 +256,7 @@
     padding: 16px 10px;
 }
 .included{
-    color: #009C8C;
+    color: #7f1d1d;
     font-family: 'Montserrat';
     font-weight: 600;
     font-size: 15px;
@@ -304,7 +304,7 @@
 }
 .Mobile{
     width: 90%;
-    border: 3px solid #009c8c!important;
+    border: 3px solid #7f1d1d!important;
 }
 
 .coberturas-comparar2 {
@@ -386,7 +386,7 @@
         justify-content: center;
         align-items: center;
         padding: 10px 10px;
-        border: 1px solid #009c8c;
+        border: 1px solid #7f1d1d;
         border-radius: 25px;
     }
 
@@ -432,7 +432,7 @@
   
   
   .email-icon {
-    color: #009C8C; /* Color verde similar al de la imagen */
+    color: #7f1d1d; /* Color verde similar al de la imagen */
     margin-right: 10px; 
   }
   
@@ -442,7 +442,7 @@
     flex: 1;
   }
   .cotizacion-form .Enviar {
-    background-color: #009C8C;
+    background-color: #7f1d1d;
     color: white;
     padding: 10px 30px;
     display: flex;
@@ -464,7 +464,7 @@
     height: 24px;
   }
   .footerBanner{
-    background-color: #009C8C;
+    background-color: #7f1d1d;
     padding: 28px 0px;
     width: 100%;
 

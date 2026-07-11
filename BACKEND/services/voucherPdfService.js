@@ -4,7 +4,7 @@ const PDFDocument = require("pdfkit");
 const QRCode = require("qrcode");
 const { conn } = require("../config/db");
 
-const LOGO_PATH = path.resolve(__dirname, "../../FRONTEND/src/static/brand-mark-color.png");
+const LOGO_PATH = path.resolve(__dirname, "../../FRONTEND/src/static/white-label-logo.png");
 
 function fmtDate(value) {
   if (!value) return "-";
@@ -155,8 +155,8 @@ async function buildVoucherPdfBuffer({ cotizacionId, codigo, req }) {
 
     const paintPageBackground = () => {
       doc.rect(0, 0, pageW, pageH).fill("#f4fbfc");
-      doc.circle(70, 70, 160).fillOpacity(0.14).fill("#00a99d").fillOpacity(1);
-      doc.circle(pageW - 30, 20, 170).fillOpacity(0.12).fill("#1478a8").fillOpacity(1);
+      doc.circle(70, 70, 160).fillOpacity(0.14).fill("#7f1d1d").fillOpacity(1);
+      doc.circle(pageW - 30, 20, 170).fillOpacity(0.12).fill("#1d4ed8").fillOpacity(1);
     };
 
     const addContentPage = (title) => {
@@ -173,15 +173,16 @@ async function buildVoucherPdfBuffer({ cotizacionId, codigo, req }) {
 
     paintPageBackground();
 
-    drawRoundedRect(doc, left, 28, width, 110, "#ffffff", "#d7eef1");
+    drawRoundedRect(doc, left, 28, width, 110, "#ffffff", "#f8d7da");
     if (logoExists) doc.image(LOGO_PATH, left + 18, 50, { width: 145 });
-    doc.fillColor("#08766d").font("Helvetica-Bold").fontSize(9).text("VOUCHER DE ASISTENCIA AL VIAJERO", left + 190, 48, { width: 250 });
+    else doc.fillColor("#7f1d1d").font("Helvetica-Bold").fontSize(18).text("Tu Marca", left + 24, 66, { width: 140 });
+    doc.fillColor("#7f1d1d").font("Helvetica-Bold").fontSize(9).text("VOUCHER DE ASISTENCIA AL VIAJERO", left + 190, 48, { width: 250 });
     doc.fillColor("#102235").fontSize(25).text(data.codigo, left + 190, 64, { width: 250 });
     doc.fillColor("#4d6375").font("Helvetica").fontSize(10).text("Documento emitido por Tu Marca", left + 190, 96, { width: 260 });
-    drawRoundedRect(doc, right - 126, 48, 92, 34, "#e8fbf8");
-    doc.fillColor("#08766d").font("Helvetica-Bold").fontSize(13).text("ACTIVO", right - 106, 58, { width: 58, align: "center" });
+    drawRoundedRect(doc, right - 126, 48, 92, 34, "#fef3c7");
+    doc.fillColor("#7f1d1d").font("Helvetica-Bold").fontSize(13).text("ACTIVO", right - 106, 58, { width: 58, align: "center" });
 
-    drawRoundedRect(doc, left, 154, width, 92, "#009d8c");
+    drawRoundedRect(doc, left, 154, width, 92, "#7f1d1d");
     const heroTitle = "Tu asistencia de viaje está confirmada";
     const heroText = "Presenta este documento y el código de voucher cuando requieras asistencia durante tu viaje.";
     doc.fillColor("#ffffff").font("Helvetica-Bold").fontSize(22);
@@ -249,7 +250,7 @@ async function buildVoucherPdfBuffer({ cotizacionId, codigo, req }) {
       drawRoundedRect(doc, left, y, width, rowH, index % 2 === 0 ? "#ffffff" : "#f7fcfd", "#e4f0f2");
       doc.fillColor("#102235").font("Helvetica-Bold").fontSize(9).text(name, left + 12, y + 9, { width: 230, lineGap: 1 });
       doc.fillColor("#6b7c8d").font("Helvetica").fontSize(8).text(category, left + 258, y + 9, { width: 84, lineGap: 1 });
-      doc.fillColor("#08766d").font("Helvetica-Bold").fontSize(9).text(scope, left + 360, y + 9, { width: 158, align: "right", lineGap: 1 });
+      doc.fillColor("#7f1d1d").font("Helvetica-Bold").fontSize(9).text(scope, left + 360, y + 9, { width: 158, align: "right", lineGap: 1 });
       y += rowH + 6;
     });
 

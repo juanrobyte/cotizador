@@ -19,7 +19,7 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }) {
         dropdowns: "flex items-center justify-center gap-2 [&>label]:sr-only",
         dropdown: cn(
           "h-9 rounded-md border border-gray-200 bg-white px-2 py-1 text-sm shadow-sm dark:border-gray-700 dark:bg-gray-800",
-          "focus:outline-none focus:ring-2 focus:ring-teal-500/30"
+          "focus:outline-none focus:ring-2 focus:ring-amber-500/30"
         ),
         nav: "absolute inset-x-0 top-3 flex items-center justify-between px-3",
         button_previous: cn(buttonVariants({ variant: "outline" }), "h-7 w-7 bg-white p-0 opacity-80 hover:opacity-100 dark:bg-gray-800"),
@@ -30,14 +30,14 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }) {
         week: "mt-2 flex w-full",
         day: "relative h-9 w-9 p-0 text-center text-sm",
         day_button: cn(buttonVariants({ variant: "ghost" }), "h-9 w-9 rounded-md p-0 font-normal aria-selected:opacity-100"),
-        selected: "[&>button]:bg-teal-600 [&>button]:text-white [&>button]:hover:bg-teal-600 [&>button]:hover:text-white",
-        today: "[&>button]:border [&>button]:border-teal-400 [&>button]:text-teal-700 dark:[&>button]:text-teal-200",
+        selected: "[&>button]:bg-amber-600 [&>button]:text-white [&>button]:hover:bg-amber-600 [&>button]:hover:text-white",
+        today: "[&>button]:border [&>button]:border-amber-400 [&>button]:text-amber-700 dark:[&>button]:text-amber-200",
         outside: "text-gray-400 opacity-50 dark:text-gray-600",
         disabled: "text-gray-300 opacity-40 dark:text-gray-700 [&>button]:cursor-not-allowed",
         hidden: "invisible",
-        range_middle: "[&>button]:rounded-none [&>button]:bg-teal-50 [&>button]:text-teal-900 dark:[&>button]:bg-teal-900/20 dark:[&>button]:text-teal-100",
-        range_start: "[&>button]:rounded-r-none [&>button]:bg-teal-600 [&>button]:text-white",
-        range_end: "[&>button]:rounded-l-none [&>button]:bg-teal-600 [&>button]:text-white",
+        range_middle: "[&>button]:rounded-none [&>button]:bg-amber-50 [&>button]:text-amber-900 dark:[&>button]:bg-amber-900/20 dark:[&>button]:text-amber-100",
+        range_start: "[&>button]:rounded-r-none [&>button]:bg-amber-600 [&>button]:text-white",
+        range_end: "[&>button]:rounded-l-none [&>button]:bg-amber-600 [&>button]:text-white",
 
         ...classNames,
       }}

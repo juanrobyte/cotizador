@@ -100,10 +100,10 @@ function Dashboard() {
         <main className="grow">
           <div className="px-4 sm:px-6 lg:px-8 py-8 w-full max-w-7xl mx-auto">
             <section className="relative overflow-hidden rounded-3xl border border-sky-100 dark:border-sky-900/40 bg-white dark:bg-gray-900 shadow-sm mb-8">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(25,183,177,.22),transparent_34%),linear-gradient(135deg,rgba(11,134,209,.10),transparent_45%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,.22),transparent_34%),linear-gradient(135deg,rgba(11,134,209,.10),transparent_45%)]" />
               <div className="relative p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
                 <div className="max-w-3xl">
-                  <span className="inline-flex rounded-full bg-teal-500/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-300">
+                  <span className="inline-flex rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-300">
                     Operación comercial
                   </span>
                   <h1 className="mt-4 text-3xl md:text-4xl font-black tracking-tight text-gray-900 dark:text-white">
@@ -133,7 +133,7 @@ function Dashboard() {
               <div className="xl:col-span-2 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm overflow-hidden">
                 <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
                   <h2 className="text-lg font-black text-gray-900 dark:text-white">Continuar cotizaciones</h2>
-                  <Link to="/cotizaciones" className="text-sm font-bold text-teal-700 dark:text-teal-300">Ver todas</Link>
+                  <Link to="/cotizaciones" className="text-sm font-bold text-amber-700 dark:text-amber-300">Ver todas</Link>
                 </div>
                 <div className="divide-y divide-gray-100 dark:divide-gray-800">
                   {(data?.incompletas || []).map((c) => (
@@ -157,7 +157,7 @@ function Dashboard() {
                 </div>
                 <div className="grid grid-cols-1 gap-3 mb-5">
                   {shortcuts.map((item) => (
-                    <Link key={item.path} to={item.path} className="rounded-xl border border-gray-200 dark:border-gray-800 px-4 py-3 text-sm font-bold text-gray-800 dark:text-gray-100 hover:border-teal-300 hover:bg-teal-50/40 dark:hover:bg-white/5">
+                    <Link key={item.path} to={item.path} className="rounded-xl border border-gray-200 dark:border-gray-800 px-4 py-3 text-sm font-bold text-gray-800 dark:text-gray-100 hover:border-amber-300 hover:bg-amber-50/40 dark:hover:bg-white/5">
                       {item.label}
                     </Link>
                   ))}
@@ -167,7 +167,7 @@ function Dashboard() {
                   {shortcutOptions.map((option) => {
                     const active = shortcuts.some((s) => s.path === option.path);
                     return (
-                      <button key={option.path} className={`btn-xs ${active ? "bg-teal-600 text-white" : "border-gray-200 dark:border-gray-700"}`} onClick={() => toggleShortcut(option)}>
+                      <button key={option.path} className={`btn-xs ${active ? "bg-amber-600 text-white" : "border-gray-200 dark:border-gray-700"}`} onClick={() => toggleShortcut(option)}>
                         {active ? "Quitar" : "Agregar"} {option.label}
                       </button>
                     );
@@ -205,7 +205,7 @@ function Dashboard() {
                         <div className="mt-1 text-sm text-gray-500 dark:text-gray-400">{c.pais_origen_nombre || "Origen"} a {c.pais_destino_nombre || "Destino"}</div>
                         <div className="mt-2"><StatusPill>{formatCotizacionStatus(c)}</StatusPill></div>
                       </div>
-                      <Link to={getStepPath(c)} className="text-sm font-bold text-teal-700 dark:text-teal-300">Abrir</Link>
+                      <Link to={getStepPath(c)} className="text-sm font-bold text-amber-700 dark:text-amber-300">Abrir</Link>
                     </div>
                   ))}
                 </div>

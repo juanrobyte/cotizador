@@ -11,7 +11,7 @@
 
 :root{
   --vx-accent: #7c3aed;
-  --vx-accent2: #06b6d4;
+  --vx-accent2: #1d4ed8;
   --vx-primary: #2c1fbd;
   --vx-text: #0c1b2a;
   --vx-muted: rgba(20, 30, 40, .60);
@@ -35,8 +35,8 @@
 /* ===== HERO ===== */
 .vx-hero{
   width: 100%;
-  background: radial-gradient(1200px 420px at 50% 0%, rgba(0, 250, 191, .35), transparent 70%),
-              linear-gradient(180deg, rgba(0, 138, 207, .18) 0%, rgba(245, 247, 248, 1) 80%);
+  background: radial-gradient(1200px 420px at 50% 0%, rgba(245, 158, 11, .35), transparent 70%),
+              linear-gradient(180deg, rgba(29, 78, 216, .18) 0%, rgba(245, 247, 248, 1) 80%);
   padding: 34px 16px 18px;
 }
 
@@ -125,8 +125,8 @@
   background: rgba(0,0,0,.12);
   border-radius: 99px;
 }
-.vx-line.is-done{ background: rgba(0, 157, 140, .55); }
-.vx-line.is-active{ background: rgba(0, 157, 140, .35); }
+.vx-line.is-done{ background: rgba(127, 29, 29, .55); }
+.vx-line.is-active{ background: rgba(127, 29, 29, .35); }
 
 /* ===== WRAP ===== */
 .vx-wrap{
@@ -153,7 +153,7 @@
   border: 1px solid rgba(0,0,0,.06);
   box-shadow: 0 10px 22px rgba(0,0,0,.08);
   font-weight: 900;
-  color: rgba(0, 157, 140, .95);
+  color: rgba(127, 29, 29, .95);
 }
 .vx-back:hover{ transform: translateY(-1px); }
 
@@ -196,16 +196,16 @@
   width: 42px;
   height: 42px;
   border-radius: 999px;
-  background: rgba(0, 183, 235, .12);
-  color: rgba(0, 138, 207, .95);
+  background: rgba(127, 29, 29, .12);
+  color: rgba(29, 78, 216, .95);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
 }
 .vx-avatar.is-emer{
-  background: rgba(0, 157, 140, .12);
-  color: rgba(0, 120, 108, .95);
+  background: rgba(127, 29, 29, .12);
+  color: rgba(127, 29, 29, .95);
 }
 
 .vx-cardHeadText{
@@ -254,7 +254,7 @@
   font-weight: 900;
   color: rgba(20,30,40,.80);
 }
-.vx-pillBtn:hover{ background: rgba(0, 157, 140, .06); }
+.vx-pillBtn:hover{ background: rgba(127, 29, 29, .06); }
 
 .vx-cardBody{
   padding: 14px 16px 16px;
@@ -356,12 +356,12 @@
   color: rgba(20,30,40,.72);
 }
 .vx-titularBtn:hover{
-  background: rgba(0, 157, 140, .06);
+  background: rgba(127, 29, 29, .06);
 }
 .vx-titularBtn.is-on{
-  border-color: rgba(0, 157, 140, .35);
-  background: rgba(0, 157, 140, .10);
-  color: rgba(0, 120, 108, .95);
+  border-color: rgba(127, 29, 29, .35);
+  background: rgba(127, 29, 29, .10);
+  color: rgba(127, 29, 29, .95);
 }
 
 .vx-titularDot{
@@ -439,7 +439,7 @@
 .vx-summarySectionTitle{
   font-size: 14px;
   font-weight: 900;
-  color: rgba(0, 138, 207, .95);
+  color: rgba(29, 78, 216, .95);
   margin-bottom: 10px;
 }
 
@@ -464,7 +464,7 @@
 }
 
 .vx-days{
-  color: rgba(0, 157, 140, .95);
+  color: rgba(127, 29, 29, .95);
 }
 
 .vx-total{
@@ -473,7 +473,7 @@
   justify-content: space-between;
   font-weight: 900;
   font-size: 18px;
-  color: rgba(0, 157, 140, .95);
+  color: rgba(127, 29, 29, .95);
   margin: 8px 0 14px;
 }
 
@@ -710,7 +710,7 @@
 }
 
 .custom-checkbox-titular input:checked + .checkmark {
-  border-color: #009c8c;
+  border-color: #7f1d1d;
   background: rgba(0, 156, 140, 0.12);
 }
 
@@ -721,7 +721,7 @@
   top: 0px;
   width: 6px;
   height: 12px;
-  border: solid #009c8c;
+  border: solid #7f1d1d;
   border-width: 0 3px 3px 0;
   transform: rotate(45deg);
 }
@@ -756,7 +756,7 @@
   margin-top: 14px;
   font-weight: 900;
   font-size: 18px;
-  color: #009c8c;
+  color: #7f1d1d;
 }
 
 .button-continuar button {
@@ -851,7 +851,7 @@
 
 .vx-docSelect .asi-check.on {
   border-color: var(--vx-accent);
-  background: rgba(0,157,140,.10);
+  background: rgba(127,29,29,.10);
   color: var(--vx-accent);
   font-size: 14px;
   line-height: 1;

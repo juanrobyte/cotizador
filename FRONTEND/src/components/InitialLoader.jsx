@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import logo from "../static/brand-logo.webp";
 
 export default function InitialLoader() {
   const [visible, setVisible] = useState(true);
@@ -38,7 +37,7 @@ export default function InitialLoader() {
   return (
     <div className={`initial-loader ${leaving ? "is-leaving" : ""}`} role="status" aria-label="Cargando Tu Marca">
       <div className="initial-loader__mark">
-        <img src={logo} alt="Tu Marca" />
+        <span className="initial-loader__text">Tu Marca</span>
       </div>
     </div>
   );

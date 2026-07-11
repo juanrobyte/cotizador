@@ -4,8 +4,6 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import InitialLoader from "./components/InitialLoader";
 import HeroCarousel from "./components/HeroCarousel";
-import MyCarousel from "./components/CarouselPromos";
-import SliderSponsors from "./components/SliderSponsors";
 import "./styles/Home.css";
 
 import Select from "react-select";
@@ -38,76 +36,22 @@ import {
   updateTrackingSession,
 } from "./services/tracking";
 
-import iconMapMarker from "./static/icono-mapmarker.png";
-import calendarIcon from "./static/calendar-icon.png";
-import avatarIcon from "./static/avatar.png";
-import emailIcon from "./static/Email.png";
-import couponIcon from "./static/cupon.png";
-
-import hero1 from "./static/HomeHero/hero1.webp";
-import hero2 from "./static/HomeHero/hero2.webp";
-import heroM1 from "./static/HomeHero/HeroMobile1.webp";
-import heroM2 from "./static/HomeHero/HeroMobile2.webp";
-
 import HomePromoCarousel from "./components/HomePromoCarousel";
 
-import banner1 from "./static/HomeHero/Banner 1.webp";
-import banner2 from "./static/HomeHero/Banner 2.webp";
-import banner3 from "./static/HomeHero/Banner 3.webp";
-import banner4 from "./static/HomeHero/Banner 4.webp";
-import bannerM1 from "./static/HomeHero/BannerMobile1.webp";
-import bannerM2 from "./static/HomeHero/BannerMobile2.webp";
-import bannerM3 from "./static/HomeHero/BannerMobile3.webp";
-import bannerM4 from "./static/HomeHero/BannerMobile4.webp";
-
-import datosImg from "./static/Home/Datos.png";
-import compararImg from "./static/Home/compararOpciones.png";
-import pagoImg from "./static/Home/Pago.png";
-import voucherImg from "./static/Home/Voucher.png";
-
-import maletaImg from "./static/Home/brand-bag.webp";
-import maletaImgMob from "./static/Home/MaletaMobile.webp";
-import iconCorazon from "./static/Home/corazon.png";
-import iconHiking from "./static/Home/hiking.png";
-import iconFlorist from "./static/Home/local_florist.png";
-import iconAvionOff from "./static/Home/airplanemode_inactive.png";
-import iconWork from "./static/Home/work.png";
-
-import tipsBlogImg from "./static/Home/5 tips .webp";
-import tipsInstaImg from "./static/Home/5_tips_insta.webp";
-
-import sponsor1 from "./static/sponsor1.webp";
-import sponsor2 from "./static/sponsor2.webp";
-import sponsor3 from "./static/sponsor3.webp";
-import sponsor4 from "./static/sponsor4.webp";
-import sponsor5 from "./static/sponsor5.webp";
-import sponsor6 from "./static/sponsor6.webp";
-
-import comillasImg from "./static/Home/Comillas.png";
-import estrellasImg from "./static/Home/estrellas.png";
-
-import opinion1Img from "./static/Home/opinion1.webp";
-import opinion2Img from "./static/Home/opinion2.webp";
-import opinion3Img from "./static/Home/opinion3.webp";
-import opinion4Img from "./static/Home/opinion4.webp";
-
 const promoSlides = [
-  { src: banner1, alt: "Banner 1" },
-  { src: banner2, alt: "Banner 2" },
-  { src: banner3, alt: "Banner 3" },
-  { src: banner4, alt: "Banner 4" },
+  { kicker: "Coberturas flexibles", title: "Viaja con respaldo desde el primer minuto", body: "Cotiza planes claros, elige coberturas y recibe tu voucher digital sin papeleo." },
+  { kicker: "Proceso digital", title: "Compara opciones sin llamadas", body: "Filtra por destino, fechas y edades para encontrar una asistencia ajustada a cada viaje." },
+  { kicker: "Operación lista", title: "BackOffice para gestionar ventas", body: "Tu equipo puede cotizar, registrar pagos y emitir vouchers desde un panel centralizado." },
+  { kicker: "Marca blanca", title: "Adapta esta plataforma a tu negocio", body: "Reemplaza textos, dominio, colores y canales para lanzar tu propia experiencia comercial." },
 ];
 
 const promoSlidesMobile = [
-  { src: bannerM1, alt: "Banner Mobile 1" },
-  { src: bannerM2, alt: "Banner Mobile 2" },
-  { src: bannerM3, alt: "Banner Mobile 3" },
-  { src: bannerM4, alt: "Banner Mobile 4" },
+  ...promoSlides,
 ];
 
 const slides = [
-  { src: hero1, alt: "Viajero Precavido" },
-  { src: hero2, alt: "Viaja Protegido" },
+  { eyebrow: "Tu Marca", title: "Cotiza asistencias de viaje en minutos", body: "Una experiencia white label para vender planes, gestionar pagos y emitir vouchers digitales.", cta: "Empieza tu cotización" },
+  { eyebrow: "Viajes protegidos", title: "Planes claros para cada destino", body: "Compara cobertura médica, equipaje, cancelaciones y beneficios desde una interfaz simple.", cta: "Ver opciones" },
 ];
 
 export default function Home() {
@@ -417,10 +361,7 @@ export default function Home() {
         <HeroCarousel
           slides={slides}
           intervalMs={4500}
-          slidesMobile={[
-            { src: heroM1, alt: "Hero mobile 1" },
-            { src: heroM2, alt: "Hero mobile 2" },
-          ]}
+          slidesMobile={slides}
         />
       </div>
 
@@ -667,11 +608,7 @@ export default function Home() {
 
           <div className="homeSteps-grid">
             <article className="homeStep">
-              <img
-                className="homeStep-icon"
-                src={datosImg}
-                alt="Ingresa tus datos"
-              />
+              <span className="homeStep-iconText" aria-hidden="true">01</span>
               <h4 className="homeStep-h">Ingresa tus datos</h4>
               <p className="homeStep-p">
                 Solo necesitas la información básica: fechas y destinos. ¡Nada
@@ -680,11 +617,7 @@ export default function Home() {
             </article>
 
             <article className="homeStep">
-              <img
-                className="homeStep-icon"
-                src={compararImg}
-                alt="Compara opciones"
-              />
+              <span className="homeStep-iconText" aria-hidden="true">02</span>
               <h4 className="homeStep-h">Compara opciones</h4>
               <p className="homeStep-p">
                 Te recomendaremos los mejores planes que se ajusten a tus
@@ -693,11 +626,7 @@ export default function Home() {
             </article>
 
             <article className="homeStep">
-              <img
-                className="homeStep-icon"
-                src={pagoImg}
-                alt="Paga tu seguro"
-              />
+              <span className="homeStep-iconText" aria-hidden="true">03</span>
               <h4 className="homeStep-h">Paga tu seguro</h4>
               <p className="homeStep-p">
                 Realiza el pago de manera rápida y segura. No más procesos
@@ -706,11 +635,7 @@ export default function Home() {
             </article>
 
             <article className="homeStep">
-              <img
-                className="homeStep-icon"
-                src={voucherImg}
-                alt="Recibe tu voucher"
-              />
+              <span className="homeStep-iconText" aria-hidden="true">04</span>
               <h4 className="homeStep-h">Recibe tu voucher</h4>
               <p className="homeStep-p">
                 Recibe el comprobante en tu correo electrónico de inmediato, sin
@@ -735,23 +660,18 @@ export default function Home() {
               </span>
               <br />
               <span className="homeRazones-titleLight">DE VIAJE CON </span>
-              <span className="homeRazones-brand">COMPARA SEGURO</span>{" "}
+              <span className="homeRazones-brand">TU MARCA</span>{" "}
               <span className="homeRazones-titleLight">HOY MISMO</span>
             </h2>
           </header>
 
           <div className="homeRazones-body">
-            {/* Izquierda: imagen grande */}
             <div className="homeRazones-left">
-              <picture>
-                <source media="(max-width: 860px)" srcSet={maletaImgMob} />
-                <img
-                  src={maletaImg}
-                  alt="Tu Marca"
-                  className="homeRazones-girl"
-                  draggable="false"
-                />
-              </picture>
+              <div className="homeRazones-placeholder" aria-label="Tu Marca">
+                <span className="homeRazones-placeholderMark">TM</span>
+                <strong>Tu Marca</strong>
+                <small>Asistencia digital para viajeros</small>
+              </div>
             </div>
 
             {/* Derecha: acordeón */}
@@ -759,35 +679,35 @@ export default function Home() {
               items={[
                 {
                   key: "medica",
-                  icon: iconCorazon,
+                  icon: "01",
                   titleBold: "Cobertura Médica:",
                   titleMuted: "No te arriesgues, protege tu salud",
                   body: "Protege tu salud y viaja sin preocupaciones. No viajes sin cobertura médica. Enfrentar una emergencia en otro país puede ser costoso y estresante. Asegúrate de elegir un seguro que cubra tratamientos y condiciones preexistentes, para que puedas disfrutar de tu viaje sin sorpresas.",
                 },
                 {
                   key: "cancelacion",
-                  icon: iconAvionOff,
+                  icon: "02",
                   titleBold: "Cancelación e Interrupción del Viaje:",
                   titleMuted: "Tranquilidad frente a lo inesperado",
                   body: "Los imprevistos suceden, y tener que cancelar un viaje puede ser emocional y financieramente muy difícil. Asegúrate de que las opciones que elijas incluyan cobertura para cancelaciones e interrupciones, para que puedas recuperar tu dinero si algo ocurre. Solo necesitas adquirir el seguro antes de reservar tu paquete turístico, boletos, hoteles y demás. No dejes que la falta de protección te cueste caro, elige siempre estar respaldado.",
                 },
                 {
                   key: "equipaje",
-                  icon: iconWork,
+                  icon: "03",
                   titleBold: "Cobertura de Equipaje:",
                   titleMuted: "No pierdas tus pertenencias más valiosas",
                   body: "La pérdida de equipaje, el robo o los daños pueden arruinar cualquier aventura. Con Tu Marca, puedes elegir entre diferentes asistencias que ofrecen protección para tus pertenencias y aseguran compensación adecuada si algo ocurre. Viaja tranquilo, sabiendo que tu equipaje está cubierto.",
                 },
                 {
                   key: "repatriaciones",
-                  icon: iconFlorist,
+                  icon: "04",
                   titleBold: "Repatriaciones:",
                   titleMuted: "Seguridad en Situaciones Críticas",
                   body: "Nadie quiere pensar en lo peor, pero estar preparado es esencial. Asegúrate de que tu seguro incluya la evacuación de emergencia médica y la repatriación en caso de fallecimiento. Esto te garantiza que estarás cubierto en momentos difíciles.",
                 },
                 {
                   key: "exclusiones",
-                  icon: iconHiking,
+                  icon: "05",
                   titleBold: "Exclusiones y Limitaciones:",
                   titleMuted: "Elimina sorpresas y toma decisiones informadas",
                   body: "Sabemos lo importante que es saber exactamente qué estás comprando. Lee las exclusiones y limitaciones de la póliza. Saber lo que está y no está cubierto te permite elegir con confianza y evitar sorpresas.",
@@ -807,27 +727,13 @@ export default function Home() {
             <a className="homeSaberMas-card" href="/blog" aria-label="Blog">
               <span className="homeSaberMas-tag">BLOG</span>
 
-              <div className="homeSaberMas-media">
-                <img
-                  className="homeSaberMas-img"
-                  src={tipsBlogImg}
-                  alt="Blog - 5 tips para tu primer viaje"
-                  draggable="false"
-                />
-              </div>
+              <div className="homeSaberMas-media homeSaberMas-cardText"><strong>Guías prácticas</strong><span>Consejos para vender y elegir asistencias de viaje.</span></div>
             </a>
 
             <a className="homeSaberMas-card" href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
               <span className="homeSaberMas-tag">INSTAGRAM</span>
 
-              <div className="homeSaberMas-media">
-                <img
-                  className="homeSaberMas-img"
-                  src={tipsInstaImg}
-                  alt="Instagram - 5 tips para tu primer viaje"
-                  draggable="false"
-                />
-              </div>
+              <div className="homeSaberMas-media homeSaberMas-cardText"><strong>Contenido de marca</strong><span>Publicaciones listas para adaptar a tus canales.</span></div>
             </a>
           </div>
         </div>
@@ -837,24 +743,12 @@ export default function Home() {
       <section className="homeFaqSponsors">
         <div className="homeFaqSponsors-inner">
           {/* Sponsors */}
-          <h3 className="homeFaqSponsors-title">
-            LAS MEJORES COMPAÑÍAS NOS RESPALDAN
-          </h3>
+          <h3 className="homeFaqSponsors-title">ALIADOS Y PROVEEDORES CONFIGURABLES</h3>
 
           <div className="homeFaqSponsors-logos" aria-label="Marcas aliadas">
-            {[sponsor1, sponsor2, sponsor3, sponsor4, sponsor5, sponsor6].map(
-              (src, i) => (
-                <div className="homeFaqSponsors-logo" key={`s-${i}`}>
-                  <img
-                    className="homeFaqSponsors-img"
-                    src={src}
-                    alt={`Sponsor ${i + 1}`}
-                    loading="lazy"
-                    draggable="false"
-                  />
-                </div>
-              ),
-            )}
+            {["Proveedor A", "Proveedor B", "Proveedor C", "Proveedor D", "Proveedor E", "Proveedor F"].map((name) => (
+              <div className="homeFaqSponsors-logo homeFaqSponsors-logoText" key={name}>{name}</div>
+            ))}
           </div>
 
           {/* FAQ */}
@@ -895,12 +789,7 @@ export default function Home() {
       <section className="homeOpiniones">
         <div className="homeOpiniones-inner">
           <header className="homeOpiniones-head">
-            <img
-              className="homeOpiniones-comillas"
-              src={comillasImg}
-              alt="Comillas"
-              draggable="false"
-            />
+            <span className="homeOpiniones-comillasText" aria-hidden="true">“</span>
             <h2 className="homeOpiniones-title">
               LO QUE OPINAN SOBRE NOSOTROS
             </h2>
@@ -908,15 +797,10 @@ export default function Home() {
 
           <div className="homeOpiniones-grid">
             <article className="homeOpinionCard">
-              <img
-                className="homeOpinionImg"
-                src={opinion1Img}
-                alt="Opinión 1"
-                draggable="false"
-              />
+              <div className="homeOpinionAvatar">TM</div>
 
               <div className="homeOpinionStars">
-                <img src={estrellasImg} alt="5 estrellas" draggable="false" />
+                <span aria-label="5 estrellas">★★★★★</span>
               </div>
 
               <p className="homeOpinionText">
@@ -928,15 +812,10 @@ export default function Home() {
             </article>
 
             <article className="homeOpinionCard">
-              <img
-                className="homeOpinionImg"
-                src={opinion2Img}
-                alt="Opinión 2"
-                draggable="false"
-              />
+              <div className="homeOpinionAvatar">TM</div>
 
               <div className="homeOpinionStars">
-                <img src={estrellasImg} alt="5 estrellas" draggable="false" />
+                <span aria-label="5 estrellas">★★★★★</span>
               </div>
 
               <p className="homeOpinionText">
@@ -948,15 +827,10 @@ export default function Home() {
             </article>
 
             <article className="homeOpinionCard">
-              <img
-                className="homeOpinionImg"
-                src={opinion3Img}
-                alt="Opinión 3"
-                draggable="false"
-              />
+              <div className="homeOpinionAvatar">TM</div>
 
               <div className="homeOpinionStars">
-                <img src={estrellasImg} alt="5 estrellas" draggable="false" />
+                <span aria-label="5 estrellas">★★★★★</span>
               </div>
 
               <p className="homeOpinionText">
@@ -968,15 +842,10 @@ export default function Home() {
             </article>
 
             <article className="homeOpinionCard">
-              <img
-                className="homeOpinionImg"
-                src={opinion4Img}
-                alt="Opinión 4"
-                draggable="false"
-              />
+              <div className="homeOpinionAvatar">TM</div>
 
               <div className="homeOpinionStars">
-                <img src={estrellasImg} alt="5 estrellas" draggable="false" />
+                <span aria-label="5 estrellas">★★★★★</span>
               </div>
 
               <p className="homeOpinionText">
@@ -991,90 +860,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* <section className="-mt-32 relative z-20">
-        <div className="max-w-6xl mx-auto bg-white rounded-[2rem] shadow-xl p-6 md:p-10 grid gap-4 md:grid-cols-5">
-          <Field icon={iconMapMarker}>
-            <Select placeholder="Origen" />
-          </Field>
-
-          <Field icon={iconMapMarker}>
-            <Select isMulti placeholder="Destino(s)" />
-          </Field>
-
-          <Field icon={calendarIcon}>
-            <DateRangePicker
-              locale={es_ES}
-              format="dd/MM/yyyy"
-              placeholder="¿Cuándo viajas?"
-              onChange={(e) => {
-                moment(e[0]);
-                moment(e[1]);
-              }}
-            />
-          </Field>
-
-          <Field icon={emailIcon}>
-            <input
-              type="email"
-              placeholder="Correo electrónico"
-              className="w-full outline-none"
-            />
-          </Field>
-
-          <div className="flex items-center">
-            <button className="w-full h-12 rounded-xl bg-primary text-white font-bold hover:opacity-90">
-              COTIZAR
-            </button>
-          </div>
-        </div>
-      </section> */}
-
-      {/* PROMOS */}
-      {/* <section className="mt-24">
-        <MyCarousel />
-      </section> */}
-
-      {/* 5 RAZONES */}
-      {/* <section className="max-w-7xl mx-auto px-6 py-24">
-        <h2 className="text-3xl font-bold text-center mb-12">
-          5 razones clave para elegir el mejor seguro
-        </h2>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          <Reason title="Cobertura Médica" />
-          <Reason title="Cancelación de Viaje" />
-          <Reason title="Equipaje Protegido" />
-        </div>
-      </section> */}
-
-      {/* SPONSORS */}
-      {/* <section className="bg-gray-50 py-24">
-        <h2 className="text-center text-2xl font-bold mb-10">
-          Las mejores compañías nos respaldan
-        </h2>
-        <SliderSponsors />
-      </section> */}
-
       {/* FOOTER */}
       <Footer />
     </div>
   );
 }
-
-/* COMPONENTES AUX */
-const Field = ({ icon, children }) => (
-  <div className="flex items-center gap-3 bg-gray-100 rounded-xl px-4 h-12">
-    <img src={icon} className="w-5 h-5" />
-    <div className="flex-1">{children}</div>
-  </div>
-);
-
-const Reason = ({ title }) => (
-  <div className="bg-white rounded-2xl shadow p-6 text-center">
-    <h3 className="font-bold text-lg">{title}</h3>
-    <p className="mt-3 text-sm text-gray-600">Texto descriptivo según el PDF</p>
-  </div>
-);
 
 function RazonesAccordion({ items = [] }) {
   const [openKey, setOpenKey] = useState(null);
@@ -1138,7 +928,7 @@ function RazonesAccordion({ items = [] }) {
               onMouseLeave={isMobile ? undefined : () => onLeaveItem(it.key)}
             >
               <div className="homeAcc-row">
-                <img className="homeAcc-ico" src={it.icon} alt="" />
+                <span className="homeAcc-icoText" aria-hidden="true">{it.icon}</span>
 
                 <div className="homeAcc-text">
                   <div className="homeAcc-line">

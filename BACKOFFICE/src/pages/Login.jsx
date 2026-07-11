@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../utils/AuthContext';
-import logo from '../images/brand-logo.svg'
 import ThemeToggle from '../components/ThemeToggle';
 
 export default function Login() {
@@ -39,12 +38,12 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[radial-gradient(circle_at_top_left,rgba(25,183,177,.20),transparent_32%),linear-gradient(135deg,#f8fbff,#eef8fb)] dark:bg-[radial-gradient(circle_at_top_left,rgba(25,183,177,.16),transparent_32%),linear-gradient(135deg,#030712,#111827)] px-4 py-10">
+    <div className="min-h-screen flex items-center justify-center bg-[radial-gradient(circle_at_top_left,rgba(245,158,11,.24),transparent_32%),linear-gradient(135deg,#fff7ed,#f5d0fe)] dark:bg-[radial-gradient(circle_at_top_left,rgba(245,158,11,.18),transparent_32%),linear-gradient(135deg,#170b24,#111c4e)] px-4 py-10">
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-[1fr_440px] gap-6 items-stretch">
         <section className="hidden lg:flex relative overflow-hidden rounded-3xl border border-white/70 dark:border-white/10 bg-white/70 dark:bg-gray-900/70 shadow-xl p-10 flex-col justify-between">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(11,134,209,.22),transparent_36%)]" />
           <div className="relative">
-            <img src={logo} alt="Tu Marca" className="h-20 w-auto" />
+            <div className="wl-admin-logo">TM</div>
             <h1 className="mt-10 text-4xl font-black tracking-tight text-gray-950 dark:text-white">
               Gestión segura para la operación de Tu Marca
             </h1>
@@ -67,9 +66,9 @@ export default function Login() {
           <div className="px-6 sm:px-8 pb-8">
             <div className="flex flex-col mb-7 text-center items-center justify-center gap-2">
               <div className='flex justify-center items-center lg:hidden'>
-                <img src={logo} alt="Tu Marca" height={160} width={160} />
+                <div className="wl-admin-logo wl-admin-logo--mobile">TM</div>
               </div>
-              <span className="inline-flex rounded-full bg-teal-500/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-300">BackOffice</span>
+              <span className="inline-flex rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-300">BackOffice</span>
               <h1 className="text-2xl font-black text-gray-900 dark:text-gray-100">Inicia sesión</h1>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Usa tus credenciales administrativas para continuar.</p>
             </div>
@@ -120,7 +119,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="btn w-full rounded-xl bg-gray-900 text-gray-100 hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-800 dark:hover:bg-white disabled:opacity-60"
+                className="btn w-full rounded-xl bg-rose-900 text-orange-50 hover:bg-rose-800 dark:bg-amber-400 dark:text-purple-950 dark:hover:bg-amber-300 disabled:opacity-60"
               >
                 {loading ? 'Entrando…' : 'Entrar'}
               </button>

@@ -32,7 +32,7 @@ function Header({
             </button>
 
             <div className="hidden sm:block">
-              <div className="text-xs font-bold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-300">Operación</div>
+              <div className="text-xs font-bold uppercase tracking-[0.18em] text-amber-600 dark:text-amber-300">Operación</div>
               <div className="text-sm font-semibold text-gray-700 dark:text-gray-200">Panel administrativo</div>
             </div>
 

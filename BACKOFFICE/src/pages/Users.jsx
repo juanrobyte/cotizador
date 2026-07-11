@@ -834,7 +834,7 @@ export default function Users() {
                           <span
                             className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold ${
                               Number(u.estatus) === 1
-                                ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-200"
+                                ? "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-200"
                                 : "bg-gray-100 text-gray-700 dark:bg-gray-700/40 dark:text-gray-200"
                             }`}
                           >

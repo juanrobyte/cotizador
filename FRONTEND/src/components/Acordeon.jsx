@@ -12,7 +12,7 @@ import Slider from "react-slick";
 // 🔹 Imports de imágenes (reemplazo de require)
 import arrowRightie from "../static/arrow-rightie.png";
 import arrowLeftie from "../static/arrow-leftie.png";
-import csColor from "../static/brand-mark-color.png";
+import csColor from "../brand";
 import closeIcon from "../static/Close.png";
 
 function filtrarCoberturasDestacadas(coberturas) {
@@ -337,7 +337,7 @@ function BasicExample({ planSelected, setPlanSelected }) {
                               style={
                                 actualCategory === zz.id
                                   ? {
-                                      background: "#008DC7",
+                                      background: "#7f1d1d",
                                       color: "white",
                                       transition: "all 0.3s linear",
                                     }
@@ -512,7 +512,7 @@ function BasicExample({ planSelected, setPlanSelected }) {
                               style={
                                 actualCategory === zz.id
                                   ? {
-                                      background: "#008DC7",
+                                      background: "#7f1d1d",
                                       color: "white",
                                       transition: "all 0.3s linear",
                                     }

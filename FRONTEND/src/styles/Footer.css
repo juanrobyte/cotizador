@@ -1,6 +1,6 @@
 .cs-footer {
-  background: #0aa394;
-  color: #ffffff;
+  background: radial-gradient(circle at 85% 20%, rgba(245,158,11,.22), transparent 28%), linear-gradient(135deg, #170b24, #451a3a 52%, #111c4e);
+  color: #fff7ed;
   width: 100%;
 }
 
@@ -20,15 +20,12 @@
   justify-content: flex-start;
   flex: 0 0 360px;
   padding-left: 0;
-  margin-left: -60px; 
+  margin-left: 0;
 }
 
-.cs-footer__logo {
-  width: 368px; 
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
+.footer-wordmark { display: inline-flex; align-items: center; gap: 14px; }
+.footer-wordmark__mark { width: 76px; height: 76px; border-radius: 24px; display: grid; place-items: center; background: #f59e0b; color: #170b24; font-size: 28px; font-weight: 1000; }
+.footer-wordmark__text { font-size: 42px; font-weight: 1000; letter-spacing: -.07em; }
 
 
 .cs-footer__middle {
@@ -93,11 +90,17 @@
   white-space: nowrap;
 }
 
-.cs-footer__icon {
+.cs-footer__icon,
+.cs-footer__iconText {
   width: 20px;
   height: 20px;
-  object-fit: contain;
-  display: block;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-weight: 1000;
+  border-radius: 7px;
+  color: #170b24;
+  background: #fcd34d;
 }
 
 .cs-footer__infoRow {
@@ -134,14 +137,18 @@
 }
 
 
-.cs-footer__mailIcon {
+.cs-footer__mailIcon,
+.cs-footer__mailIconText {
   position: absolute;
   left: 16px;
   width: 18px;
   height: 18px;
-  object-fit: contain;
   pointer-events: none;
   opacity: 0.95;
+  display: grid;
+  place-items: center;
+  color: #7f1d1d;
+  font-weight: 1000;
 }
 
 .cs-footer__input {
@@ -173,17 +180,21 @@
   border-radius: 999px;
   display: grid;
   place-items: center;
+  color: #fff7ed;
+  background: #7f1d1d;
 }
 
 /* .cs-footer__send:hover {
   filter: brightness(1.05);
 } */
 
-.cs-footer__sendIcon {
+.cs-footer__sendIcon,
+.cs-footer__sendIconText {
   width: 14px;
   height: 14px;
-  object-fit: contain;
-  display: block;
+  display: grid;
+  place-items: center;
+  font-weight: 1000;
 }
 
 /* Social */
@@ -210,12 +221,7 @@
   text-decoration: none;
 }
 
-.cs-footer__socialBtn img {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-  display: block;
-}
+.cs-footer__socialBtn span { color: #fff7ed; font-size: 12px; font-weight: 1000; }
 
 .cs-footer__socialBtn:hover {
   background: rgba(255, 255, 255, 0.18);

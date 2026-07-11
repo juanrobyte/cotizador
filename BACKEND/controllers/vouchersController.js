@@ -42,7 +42,7 @@ function buildVoucherEmail({ req, cotizacion, voucher, to }) {
     subject: `Tu voucher Tu Marca ${codigo}`,
     html: `
       <div style="font-family:Arial,sans-serif;color:#0c1b2a;line-height:1.5">
-        <h2 style="color:#0b86d1;margin-bottom:8px">Tu asistencia de viaje está confirmada</h2>
+        <h2 style="color:#7f1d1d;margin-bottom:8px">Tu asistencia de viaje está confirmada</h2>
         <p>Hola ${nombre},</p>
         <p>Tu voucher fue generado correctamente.</p>
         <div style="background:#f3fbff;border:1px solid #cfefff;border-radius:14px;padding:16px;margin:18px 0">
@@ -51,9 +51,9 @@ function buildVoucherEmail({ req, cotizacion, voucher, to }) {
           <p style="margin:0"><b>Retorno:</b> ${retorno}</p>
         </div>
         <p>Puedes validar tu asistencia en el siguiente enlace:</p>
-        <p><a href="${validateUrl}" style="display:inline-block;background:#009D8C;color:white;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:bold">Validar voucher</a></p>
+        <p><a href="${validateUrl}" style="display:inline-block;background:#7f1d1d;color:white;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:bold">Validar voucher</a></p>
         <p>También adjuntamos el PDF del voucher. Puedes descargarlo de nuevo aquí:</p>
-        <p><a href="${pdfUrl}" style="color:#1478a8;font-weight:bold">Descargar voucher PDF</a></p>
+        <p><a href="${pdfUrl}" style="color:#1d4ed8;font-weight:bold">Descargar voucher PDF</a></p>
         <p style="font-size:12px;color:#667085">Si el botón no funciona, copia este enlace: ${validateUrl}</p>
       </div>
     `,

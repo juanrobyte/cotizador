@@ -113,12 +113,11 @@ export default function HeroCarousel({
             dir ? `hc-${dir}--out` : ""
           }`}
         >
-          <img
-            className="hc-img"
-            src={current?.src}
-            alt={current?.alt || ""}
-            draggable={false}
-          />
+          {current?.src ? (
+            <img className="hc-img" src={current.src} alt={current?.alt || ""} draggable={false} />
+          ) : (
+            <HeroSlideContent slide={current} />
+          )}
         </div>
 
         {/* Slide entrante durante animación */}
@@ -127,12 +126,11 @@ export default function HeroCarousel({
             className={`hc-slide hc-slide--incoming hc-${dir}--in`}
             onAnimationEnd={onAnimEnd}
           >
-            <img
-              className="hc-img"
-              src={incoming?.src}
-              alt={incoming?.alt || ""}
-              draggable={false}
-            />
+            {incoming?.src ? (
+              <img className="hc-img" src={incoming.src} alt={incoming?.alt || ""} draggable={false} />
+            ) : (
+              <HeroSlideContent slide={incoming} />
+            )}
           </div>
         )}
 
@@ -164,5 +162,23 @@ export default function HeroCarousel({
         </div>
       </div>
     </section>
+  );
+}
+
+function HeroSlideContent({ slide }) {
+  return (
+    <div className="hc-content">
+      <div className="hc-copy">
+        <span className="hc-eyebrow">{slide?.eyebrow || "Tu Marca"}</span>
+        <h1>{slide?.title}</h1>
+        <p>{slide?.body}</p>
+        <span className="hc-cta">{slide?.cta || "Cotizar ahora"}</span>
+      </div>
+      <div className="hc-brandCard" aria-hidden="true">
+        <span>TM</span>
+        <strong>Tu Marca</strong>
+        <small>White label</small>
+      </div>
+    </div>
   );
 }

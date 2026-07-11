@@ -69,17 +69,17 @@ function DashboardCard08() {
         clip: 20,
         tension: 0.2,
       },
-      // green line
+      // amber line
       {
         label: 'Average',
         data: [122, 170, 192, 86, 102, 124, 115, 115, 56, 104, 0, 72, 208, 186, 223, 188, 114, 162, 200, 150, 118, 118, 76, 122, 230, 268],
-        borderColor: getCssVariable('--color-green-500'),
+        borderColor: getCssVariable('--color-amber-500'),
         fill: false,
         borderWidth: 2,
         pointRadius: 0,
         pointHoverRadius: 3,
-        pointBackgroundColor: getCssVariable('--color-green-500'),
-        pointHoverBackgroundColor: getCssVariable('--color-green-500'),
+        pointBackgroundColor: getCssVariable('--color-amber-500'),
+        pointHoverBackgroundColor: getCssVariable('--color-amber-500'),
         pointBorderWidth: 0,
         pointHoverBorderWidth: 0,
         clip: 20,

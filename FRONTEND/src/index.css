@@ -29,8 +29,8 @@ code {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(circle at 20% 10%, rgba(0, 157, 140, 0.16), transparent 30%),
-    linear-gradient(180deg, #f7fffd 0%, #eefbff 100%);
+    radial-gradient(circle at 20% 10%, rgba(245, 158, 11, 0.18), transparent 30%),
+    linear-gradient(180deg, #fff7ed 0%, #f4e7ff 100%);
   transition: opacity 0.52s ease, visibility 0.52s ease;
 }
 
@@ -43,13 +43,28 @@ code {
   width: min(360px, 72vw);
   position: relative;
   overflow: hidden;
-  filter: drop-shadow(0 18px 34px rgba(0, 157, 140, 0.18));
+  filter: drop-shadow(0 18px 34px rgba(127, 29, 29, 0.18));
 }
 
 .initial-loader__mark img {
   width: 100%;
   height: auto;
   display: block;
+  animation: csLogoReveal 2.15s ease-in-out infinite;
+}
+
+.initial-loader__text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 74px;
+  border-radius: 26px;
+  color: #fff7ed;
+  background: linear-gradient(135deg, #7f1d1d, #1d4ed8);
+  font-weight: 1000;
+  font-size: 28px;
+  letter-spacing: -.07em;
   animation: csLogoReveal 2.15s ease-in-out infinite;
 }
 
