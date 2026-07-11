@@ -12,7 +12,7 @@ import Slider from "react-slick";
 // 🔹 Imports de imágenes (reemplazo de require)
 import arrowRightie from "../static/arrow-rightie.png";
 import arrowLeftie from "../static/arrow-leftie.png";
-import csColor from "../static/CS color.png";
+import csColor from "../static/brand-mark-color.png";
 import closeIcon from "../static/Close.png";
 
 function filtrarCoberturasDestacadas(coberturas) {

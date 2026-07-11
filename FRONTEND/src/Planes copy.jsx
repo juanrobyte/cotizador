@@ -1,6 +1,6 @@
 import './App.css';
 import logo from "./static/icon.png"
-import logo_iso from "./static/CS alternativo2 blanco.png"
+import logo_iso from "./static/brand-mark-white.png"
 import login from "./static/login3.svg"
 import {useState, useEffect,useRef} from 'react'
 import "./navb.css";

@@ -2,7 +2,7 @@ import React from "react";
 import { Link, isRouteErrorResponse, useRouteError } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import logo from "./static/CS color.png";
+import logo from "./static/brand-mark-color.png";
 import "./styles/ErrorPage.css";
 
 function getErrorCopy(error, variant) {

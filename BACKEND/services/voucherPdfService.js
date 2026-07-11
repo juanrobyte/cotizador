@@ -4,7 +4,7 @@ const PDFDocument = require("pdfkit");
 const QRCode = require("qrcode");
 const { conn } = require("../config/db");
 
-const LOGO_PATH = path.resolve(__dirname, "../../FRONTEND/src/static/CS color.png");
+const LOGO_PATH = path.resolve(__dirname, "../../FRONTEND/src/static/brand-mark-color.png");
 
 function fmtDate(value) {
   if (!value) return "-";

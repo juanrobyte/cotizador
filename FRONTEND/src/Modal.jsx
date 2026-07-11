@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 
 // 🔹 Imports de imágenes (antes eran require)
-import csColor from "./static/CS color.png";
+import csColor from "./static/brand-mark-color.png";
 import alertIcon from "./static/alert.png";
 import closeIcon from "./static/icon-x.png";
 import backArrow from "./static/backArrow.png";

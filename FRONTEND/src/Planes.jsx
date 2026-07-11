@@ -1,6 +1,6 @@
 import "./App.css";
 import logo from "./static/icon.png";
-import logo_iso from "./static/CS alternativo2 blanco.png";
+import logo_iso from "./static/brand-mark-white.png";
 import login from "./static/login3.svg";
 import { useMemo, useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -26,7 +26,7 @@ import arrowLeftie from "./static/arrow-leftie.png";
 import editarBoton from "./static/Editar boton.png";
 import botonEditarPlanes from "./static/botoneditarplanes.png";
 import botonFiltrosPlanes from "./static/botonfiltrosplanes.png";
-import csColor from "./static/CS color.png";
+import csColor from "./static/brand-mark-color.png";
 import star from "./static/star.png";
 import plusIcon from "./static/Plus.png";
 import alertIcon from "./static/Alert.png";
