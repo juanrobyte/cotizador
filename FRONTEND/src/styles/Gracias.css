@@ -1,0 +1,180 @@
+#Gracias-seccion {
+  background: #f5f7f8;
+}
+
+.gx-page .vx-left {
+  min-width: 0;
+}
+
+.gx-successIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(0, 157, 140, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 157, 140, 0.95);
+  font-size: 20px;
+}
+
+.gx-card .vx-cardBody {
+  padding-top: 16px;
+}
+
+.gx-info {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.gx-infoRow {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.gx-k {
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(20, 30, 40, 0.55);
+}
+
+.gx-v {
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(20, 30, 40, 0.86);
+  line-height: 1.4;
+}
+
+.gx-v.is-ok {
+  color: rgba(0, 157, 140, 0.95);
+}
+
+.gx-v.is-warn {
+  color: rgba(255, 140, 0, 0.95);
+}
+
+.gx-sendBox {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.gx-sentOk {
+  font-size: 13px;
+  font-weight: 900;
+  color: rgba(0, 157, 140, 0.95);
+}
+
+.gx-sentErr {
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: rgba(255, 59, 48, 0.85);
+}
+
+.gx-lock {
+  margin-top: 10px;
+}
+
+.gx-actionsRow {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gx-btnGhost {
+  padding: 12px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  background: rgba(255, 255, 255, 0.85);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.gx-btnPrimary {
+  padding: 12px 14px;
+  border-radius: 999px;
+  border: 0;
+  background: #2c1fbd;
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(44, 31, 189, 0.22);
+}
+
+@media (max-width: 720px) {
+  .gx-infoRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+#Gracias-seccion .cs-navbar {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+/* ===== Input opcional (Reenviar a otro correo) ===== */
+#Gracias-seccion .gx-manualEmail {
+  margin-top: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+#Gracias-seccion .gx-manualEmail .gx-k {
+  display: inline-block;
+  margin-bottom: 2px;
+}
+
+/* Si dejaste className="vx-input" en el <input/> */
+#Gracias-seccion .vx-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  background: rgba(255, 255, 255, 0.92);
+
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(20, 30, 40, 0.88);
+
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+#Gracias-seccion .vx-input::placeholder {
+  color: rgba(20, 30, 40, 0.38);
+  font-weight: 800;
+}
+
+#Gracias-seccion .vx-input:hover {
+  border-color: rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+/* Focus teal igual al "Pago aprobado" / icono de check */
+#Gracias-seccion .vx-input:focus {
+  border-color: rgba(0, 157, 140, 0.45);
+  box-shadow: 0 0 0 4px rgba(0, 157, 140, 0.12);
+  background: rgba(255, 255, 255, 1);
+}
+
+/* Si el botón está disabled, que se vea coherente */
+#Gracias-seccion .vx-cta.is-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Mobile: reduce un poquito el padding para que no “infle” */
+@media (max-width: 720px) {
+  #Gracias-seccion .vx-input {
+    padding: 11px 12px;
+    border-radius: 12px;
+  }
+}

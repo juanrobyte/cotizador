@@ -1,0 +1,547 @@
+#ValidarVoucher-seccion {
+  background: #f5f7f8;
+}
+
+.vv-center {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.vv-card {
+  overflow: hidden;
+}
+
+.vv-iconBubble {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(0, 157, 140, 0.12);
+  color: rgba(0, 157, 140, 0.95);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.vv-form {
+  display: grid;
+  gap: 12px;
+}
+
+.vv-field {
+  min-height: 46px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+}
+
+.vv-field.is-error {
+  border-color: rgba(255, 59, 48, 0.45);
+  box-shadow: 0 0 0 4px rgba(255, 59, 48, 0.08);
+}
+
+.vv-ico {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 157, 140, 0.95);
+  font-weight: 900;
+}
+
+.vv-input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(20, 30, 40, 0.88);
+}
+
+.vv-input::placeholder {
+  color: rgba(50, 60, 70, 0.55);
+  font-weight: 700;
+}
+
+.vv-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: rgba(255, 59, 48, 0.85);
+}
+
+.vv-errorIco {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vv-lock {
+  margin-top: 2px;
+}
+
+.vv-result {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.vv-result.is-ok {
+  border-color: rgba(0, 157, 140, 0.35);
+  background: rgba(0, 157, 140, 0.06);
+}
+
+.vv-result.is-bad {
+  border-color: rgba(255, 59, 48, 0.35);
+  background: rgba(255, 59, 48, 0.05);
+}
+
+.vv-resultTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 14px;
+  color: rgba(20, 30, 40, 0.92);
+}
+
+.vv-resultTitleIco {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vv-resultMsg {
+  margin-top: 4px;
+  font-weight: 800;
+  font-size: 12.5px;
+  color: rgba(20, 30, 40, 0.72);
+}
+
+.vv-details {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.vv-detailRow {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.vv-k {
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(20, 30, 40, 0.55);
+}
+
+.vv-v {
+  font-size: 13px;
+  font-weight: 900;
+  color: rgba(20, 30, 40, 0.86);
+}
+
+.vv-downloadBox {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 157, 140, 0.18);
+  background:
+    radial-gradient(circle at 94% 12%, rgba(84, 199, 223, 0.16), transparent 28%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(235, 251, 249, 0.82));
+  box-shadow: 0 12px 28px rgba(0, 157, 140, 0.08);
+}
+
+.vv-downloadIcon {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(0, 157, 140, 0.12);
+  color: #08766d;
+  font-size: 21px;
+}
+
+.vv-downloadText {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.vv-downloadText strong {
+  color: rgba(12, 27, 42, 0.92);
+  font-size: 13px;
+  font-weight: 950;
+}
+
+.vv-downloadText span {
+  color: rgba(20, 30, 40, 0.62);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.vv-downloadBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #009d8c, #1478a8);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 950;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 22px rgba(0, 157, 140, 0.18);
+}
+
+.vv-downloadBtn:hover {
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.vv-help {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+}
+
+.vv-helpTitle {
+  font-weight: 900;
+  color: rgba(12, 27, 42, 0.9);
+}
+
+.vv-helpText {
+  margin-top: 6px;
+  font-weight: 800;
+  color: rgba(20, 30, 40, 0.6);
+  font-size: 12.5px;
+}
+
+@media (max-width: 640px) {
+  .vv-downloadBox {
+    grid-template-columns: auto 1fr;
+  }
+
+  .vv-downloadBtn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+/* ✅ SOLO en ValidarVoucher: quitar el border-radius inferior del navbar */
+#ValidarVoucher-seccion .cs-navbar {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+/* Modal estilo "Planes" (neutral, limpio, con blur) */
+.planesModalOverlay{
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0,0,0,.35);
+  backdrop-filter: blur(6px);
+}
+
+.planesModalCard{
+  width: min(860px, 100%);
+  background: rgba(255,255,255,.98);
+  border-radius: 22px;
+  box-shadow: 0 18px 60px rgba(0,0,0,.18);
+  border: 1px solid rgba(0,0,0,.06);
+  overflow: hidden;
+}
+
+.planesModalHead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+
+.planesModalTitle{
+  font-weight: 900;
+  font-size: 18px;
+  color: rgba(20,30,40,.92);
+}
+
+.planesModalClose{
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,.08);
+  background: rgba(255,255,255,.9);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.planesModalBody{
+  padding: 16px 18px 18px;
+  max-height: min(70vh, 620px);
+  overflow: auto;
+}
+
+/* HTML que viene del backend */
+.planesBenefitsHtml{
+  color: rgba(20,30,40,.88);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.planesBenefitsHtml ul{
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.planesBenefitsHtml li{
+  line-height: 1.25;
+}
+
+/* Botón "Ver beneficios" */
+.planesBtnInfo{
+  margin-top: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 14px;
+  font-weight: 900;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(90deg, #2b2be3, #1f1fb5);
+  box-shadow: 0 10px 24px rgba(31,31,181,.18);
+}
+
+/* =========================
+   Modal estilo Planes (pd*)
+   ========================= */
+.pdOverlay{
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.pdBackdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 62, 82, 0.28);
+  backdrop-filter: blur(6px);
+}
+.pdDialog{
+  position: relative;
+  width: min(980px, calc(100vw - 36px));
+  max-height: min(84vh, 760px);
+  min-height: min(84vh, 760px);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 28px;
+  box-shadow: 0 30px 90px rgba(10, 62, 82, 0.25);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.pdClose{
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(10, 62, 82, 0.10);
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  font-weight: 900;
+  color: rgba(10, 62, 82, 0.70);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+.pdClose:hover{ background: rgba(255,255,255,0.95); }
+
+.pdHeader{
+  padding: 18px 72px 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid rgba(10, 62, 82, 0.08);
+  background:
+    radial-gradient(1200px 420px at 50% 0%, rgba(0, 183, 235, 0.22), rgba(0, 183, 235, 0) 62%),
+    linear-gradient(180deg, rgba(0, 183, 235, 0.06) 0%, rgba(255, 255, 255, 0) 100%);
+}
+.pdBrand{
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 18px 44px rgba(0, 183, 235, 0.14);
+  overflow: hidden;
+  padding: 8px;
+  flex: 0 0 auto;
+}
+.vvPdBrand{
+  font-weight: 1000;
+  font-size: 26px;
+  color: rgba(10, 62, 82, 0.90);
+}
+
+.pdTitle{ min-width:0; flex:1; display:flex; flex-direction:column; gap:6px; }
+.pdTitleRow{ display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+.pdPlanName{ font-size: 22px; font-weight: 900; color:#0a3e52; }
+.pdSubtitle{ font-weight: 800; color: rgba(10, 62, 82, 0.65); font-size: 13px; }
+
+.pdTabs{
+  padding: 0 30px;
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  white-space:nowrap;
+  border-bottom: 1px solid rgba(10, 62, 82, 0.06);
+  min-height: 74px;
+}
+.pdTab{
+  flex: 0 0 auto;
+  min-width: 140px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 900;
+  border: 1px solid rgba(10, 62, 82, 0.12);
+  background: rgba(255, 255, 255, 0.80);
+  color: rgba(10, 62, 82, 0.72);
+  cursor:pointer;
+}
+.pdTab.active{
+  background: linear-gradient(180deg, #00b7eb 0%, #06a6d6 100%);
+  border: 1px solid rgba(0, 183, 235, 0.35);
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(0, 183, 235, 0.24);
+}
+
+.pdBody{ padding: 12px 16px; overflow:auto; flex:1; min-height:0; }
+.pdList{ display:flex; flex-direction:column; gap:12px; }
+.pdRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding: 14px 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(10, 62, 82, 0.08);
+  box-shadow: 0 14px 38px rgba(10, 62, 82, 0.06);
+}
+.pdLeft{ display:flex; align-items:center; gap:12px; min-width:0; }
+.pdIcon{
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(0, 183, 235, 0.12);
+  color: rgba(0, 126, 163, 1);
+  display:grid;
+  place-items:center;
+  font-weight: 900;
+}
+.pdName{ font-weight: 900; color: rgba(10, 62, 82, 0.88); }
+.pdValue{
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 900;
+  min-width: 120px;
+  text-align:center;
+}
+.pdValue.ok{
+  color:white;
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.18);
+}
+.pdValue.no{
+  color: rgba(10, 62, 82, 0.65);
+  background: rgba(10, 62, 82, 0.06);
+  border: 1px solid rgba(10, 62, 82, 0.08);
+}
+.pdConditions{
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(10, 62, 82, 0.08);
+  border-radius: 18px;
+  padding: 14px 14px;
+  color: rgba(10, 62, 82, 0.88);
+}
+.pdFooter{
+  padding: 14px 18px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  border-top: 1px solid rgba(10, 62, 82, 0.08);
+  background: rgba(255, 255, 255, 0.65);
+}
+.pdNote{ font-weight:800; color: rgba(10, 62, 82, 0.65); }
+.pdCta{
+  border:none;
+  border-radius: 999px;
+  padding: 14px 22px;
+  font-weight: 900;
+  color:white;
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.22);
+  cursor:pointer;
+  min-width: 160px;
+}
+.pdEmpty{ padding: 10px 2px; color: rgba(10, 62, 82, 0.68); font-weight: 800; }
+
+/* Botón “Ver coberturas” sin romper tu estética */
+.vv-actionsRow{ margin-top: 10px; }
+.vv-linkBtn{
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 900;
+  color: #0b8fb4;
+  padding: 6px 0;
+}
+.vv-linkBtn:hover{ text-decoration: underline; }
+
+/* Botón final "Ver beneficios" debajo del estado */
+.vv-benefitsCta{
+  margin-top: 14px;
+  width: 100%;
+}

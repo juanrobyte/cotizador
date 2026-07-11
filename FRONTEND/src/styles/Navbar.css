@@ -1,0 +1,345 @@
+:root {
+  --cs-blue-1: #008dc7;
+  --cs-blue-2: #0a74c9;
+  --cs-teal-1: #10d3a4;
+  --cs-teal-2: #0bbad3;
+  --cs-ink: #0b2b3a;
+}
+
+.cs-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background: #fff;
+  border-top-left-radius: 0px;
+  border-top-right-radius: 0px;
+  border-bottom-left-radius: 58px;
+  border-bottom-right-radius: 58px;
+
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, .12),
+    0 2px 6px rgba(0, 0, 0, .06);
+
+  width: 100%;
+}
+
+.cs-navbar--notSticky {
+  position: relative;
+}
+
+.cs-navbar__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 18px 26px;
+  min-height: 88px;
+}
+
+.cs-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.cs-navbar__logo {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* Acciones */
+.cs-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Pills */
+.cs-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 44px;
+  padding: 0 22px;
+
+  border-radius: 999px;
+  border: 0;
+
+  font-weight: 800;
+  letter-spacing: .5px;
+  font-size: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+  user-select: none;
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+}
+
+.cs-pill:active {
+  transform: scale(.98);
+}
+
+.cs-pill--blue {
+  color: #fff;
+  background: linear-gradient(90deg, var(--cs-blue-1), var(--cs-blue-2));
+  box-shadow: 0 10px 18px rgba(0, 141, 199, .18);
+}
+
+.cs-pill--blue:hover {
+  filter: brightness(1.02);
+}
+
+/* Burger pill */
+.cs-pill--burger {
+  width: 68px;
+  height: 44px;
+  padding: 0;
+
+  background: linear-gradient(180deg, var(--cs-teal-1), var(--cs-teal-2));
+  box-shadow: 0 12px 20px rgba(16, 211, 164, .18);
+  position: relative;
+}
+
+.cs-burger {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-burger span {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+/* Dropdown */
+.cs-menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cs-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+
+  width: 320px;
+  background: #fff;
+
+  border-radius: 18px;
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, .16),
+    0 4px 10px rgba(0, 0, 0, .08);
+
+  padding: 12px 12px 10px;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity .16s ease, transform .16s ease;
+}
+
+.cs-dropdown--open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.cs-dd__top {
+  display: none;
+}
+
+.cs-dd__home {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.cs-dd__homeLogo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+}
+
+.cs-dd__close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, .06);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .12s ease, filter .12s ease, background .12s ease;
+}
+
+.cs-dd__close:hover {
+  background: rgba(0, 0, 0, .09);
+}
+
+.cs-dd__close:active {
+  transform: scale(.98);
+}
+
+.cs-dd__close span {
+  font-size: 30px;
+  line-height: 1;
+  color: #0aa3a3;
+  transform: translateY(-1px);
+}
+
+/* Dropdown items */
+.cs-dd__item {
+  position: relative;
+  display: block;
+
+  padding: 14px 18px;
+  font-size: 16px;
+  letter-spacing: .3px;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  color: #40b5a9;
+  font-weight: 500;
+  text-decoration: none;
+
+  border-radius: 12px;
+  margin: 4px 0;
+
+  transition: color .18s ease, font-weight .18s ease, background .18s ease;
+}
+
+.cs-dd__item:hover {
+  color: #009d8c;
+  font-weight: 700;
+}
+
+
+.cs-dd__item--mobileOnly {
+  display: none;
+}
+
+/* ===========================
+   Responsive
+   =========================== */
+@media (max-width: 900px) {
+  .cs-navbar__inner {
+    padding: 16px 18px;
+    min-height: 78px;
+  }
+
+  .cs-navbar__logo {
+    height: 48px;
+  }
+
+  .cs-pill {
+    height: 42px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 720px) {
+
+  /* ✅ Navbar totalmente recto en responsive */
+  .cs-navbar {
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0px;
+  }
+
+  /* En móvil ocultamos las pills grandes */
+  .cs-pill--blue {
+    display: none;
+  }
+
+  /* ✅ Menú full-screen */
+  .cs-dropdown {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+
+    border-radius: 0px;
+    /* ✅ sin radius */
+    box-shadow: none;
+    background: #fff;
+
+    padding: 18px 20px 24px;
+
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cs-dropdown--open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  /* Top row en fullscreen */
+  .cs-dd__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0 10px;
+  }
+
+  .cs-dd__homeLogo {
+    height: 48px;
+  }
+
+  .cs-dd__close {
+    border-radius: 0px;
+    /* ✅ recto también */
+    background: rgba(0, 0, 0, .05);
+  }
+
+  /* Items en fullscreen */
+  .cs-dd__items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-top: 8px;
+  }
+
+  .cs-dd__item {
+    width: min(420px, 100%);
+    margin: 0;
+    padding: 18px 18px;
+    font-size: 18px;
+    border-radius: 0px;
+    /* ✅ items rectos */
+    text-align: center;
+  }
+
+  .cs-dd__item--mobileOnly {
+    display: block;
+  }
+
+}
+
+@media (max-width: 420px) {
+  .cs-navbar__inner {
+    min-height: 72px;
+  }
+}

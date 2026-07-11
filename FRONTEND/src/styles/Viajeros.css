@@ -1,0 +1,984 @@
+@font-face {
+  font-family: "Montserrat";
+  src: local("Montserrat"),
+    url(../static/Fonts/Montserrat-VariableFont_wght.ttf) format("truetype");
+}
+
+* {
+  font-family: "Montserrat";
+  box-sizing: border-box;
+}
+
+:root{
+  --vx-accent: #7c3aed;
+  --vx-accent2: #06b6d4;
+  --vx-primary: #2c1fbd;
+  --vx-text: #0c1b2a;
+  --vx-muted: rgba(20, 30, 40, .60);
+  --vx-bg: #f5f7f8;
+  --vx-card: #ffffff;
+  --vx-pill: #f1f3f5;
+  --vx-shadow: 0 18px 40px rgba(0,0,0,.12);
+  --vx-border: rgba(0,0,0,.06);
+  --vx-danger: rgba(255, 59, 48, 0.55);
+}
+
+#Viajeros-seccion{
+  background: var(--vx-bg);
+}
+
+.vx-page{
+  min-height: 100vh;
+  background: var(--vx-bg);
+}
+
+/* ===== HERO ===== */
+.vx-hero{
+  width: 100%;
+  background: radial-gradient(1200px 420px at 50% 0%, rgba(0, 250, 191, .35), transparent 70%),
+              linear-gradient(180deg, rgba(0, 138, 207, .18) 0%, rgba(245, 247, 248, 1) 80%);
+  padding: 34px 16px 18px;
+}
+
+.vx-heroInner{
+  max-width: 1180px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.vx-title{
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 44px);
+  font-weight: 900;
+  letter-spacing: .02em;
+  color: rgba(12, 27, 42, .92);
+}
+
+.vx-subtitle{
+  margin: 10px 0 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(12, 27, 42, .55);
+}
+
+/* ===== STEPPER ===== */
+.vx-stepper{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.70);
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 10px 24px rgba(0,0,0,.08);
+}
+
+.vx-step{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  color: rgba(20,30,40,.65);
+  font-size: 14px;
+}
+
+.vx-step.is-active,
+.vx-step.is-done{
+  color: rgba(20,30,40,.88);
+}
+
+.vx-dot{
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(0,0,0,.18);
+  background: transparent;
+  font-size: 12px;
+}
+
+.vx-step.is-done .vx-dot{
+  border-color: var(--vx-accent);
+  background: var(--vx-accent);
+  color: #fff;
+}
+
+.vx-step.is-active .vx-dot{
+  border-color: var(--vx-accent);
+  background: #fff;
+  position: relative;
+}
+.vx-step.is-active .vx-dot::after{
+  content:"";
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--vx-accent);
+}
+
+.vx-line{
+  width: 56px;
+  height: 2px;
+  background: rgba(0,0,0,.12);
+  border-radius: 99px;
+}
+.vx-line.is-done{ background: rgba(0, 157, 140, .55); }
+.vx-line.is-active{ background: rgba(0, 157, 140, .35); }
+
+/* ===== WRAP ===== */
+.vx-wrap{
+  width: 100%;
+  padding: 18px 16px 60px;
+}
+
+.vx-topbar{
+  max-width: 1180px;
+  margin: 0 auto 14px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.vx-back{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.85);
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 10px 22px rgba(0,0,0,.08);
+  font-weight: 900;
+  color: rgba(0, 157, 140, .95);
+}
+.vx-back:hover{ transform: translateY(-1px); }
+
+.vx-grid{
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 18px;
+  align-items: start;
+}
+
+/* ===== CARDS ===== */
+.vx-card{
+  background: var(--vx-card);
+  border-radius: 22px;
+  box-shadow: var(--vx-shadow);
+  border: 1px solid rgba(0,0,0,.04);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.vx-cardHead{
+  padding: 16px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0,0,0,.015);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+
+.vx-cardHeadLeft{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+}
+
+.vx-avatar{
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: rgba(0, 183, 235, .12);
+  color: rgba(0, 138, 207, .95);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.vx-avatar.is-emer{
+  background: rgba(0, 157, 140, .12);
+  color: rgba(0, 120, 108, .95);
+}
+
+.vx-cardHeadText{
+  min-width: 0;
+}
+
+.vx-cardTitle{
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: rgba(12, 27, 42, .92);
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.vx-agePill{
+  font-size: 12px;
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.06);
+  color: rgba(20,30,40,.70);
+}
+
+.vx-miniMeta{
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  color: rgba(20,30,40,.62);
+  font-weight: 700;
+  font-size: 12px;
+}
+.vx-miniMeta b{ color: rgba(20,30,40,.88); }
+.vx-dotSep{ opacity: .45; }
+
+.vx-pillBtn{
+  border: 0;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.08);
+  font-weight: 900;
+  color: rgba(20,30,40,.80);
+}
+.vx-pillBtn:hover{ background: rgba(0, 157, 140, .06); }
+
+.vx-cardBody{
+  padding: 14px 16px 16px;
+}
+
+.vx-sectionTitle{
+  font-weight: 900;
+  color: rgba(20,30,40,.82);
+  margin: 10px 0 10px;
+  font-size: 14px;
+}
+
+.vx-row2{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 5px 0;
+}
+
+/* ===== Inputs estilo pill (similar al Home) ===== */
+.vx-field{
+  min-height: 44px;
+  background: var(--vx-pill);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--vx-border);
+  position: relative;
+}
+
+.vx-ico{
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vx-accent);
+  font-size: 16px;
+  flex: 0 0 auto;
+}
+
+.vx-input{
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(20,30,40,.88);
+  padding: 0;
+}
+
+.vx-input::placeholder{
+  color: rgba(50,60,70,.55);
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.vx-select{
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Error */
+.vx-field.is-error{
+  border: 1px solid var(--vx-danger);
+  box-shadow: 0 0 0 3px rgba(255,59,48,.12);
+}
+
+.vx-err{
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  font-weight: 900;
+  color: rgba(255, 59, 48, .95);
+  background: rgba(255,255,255,.65);
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,59,48,.22);
+}
+
+/* Titular button (solo 1 control) */
+.vx-titularBtn{
+  width: 100%;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,.08);
+  background: rgba(255,255,255,.85);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  font-weight: 900;
+  color: rgba(20,30,40,.72);
+}
+.vx-titularBtn:hover{
+  background: rgba(0, 157, 140, .06);
+}
+.vx-titularBtn.is-on{
+  border-color: rgba(0, 157, 140, .35);
+  background: rgba(0, 157, 140, .10);
+  color: rgba(0, 120, 108, .95);
+}
+
+.vx-titularDot{
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid rgba(0,0,0,.20);
+  background: #fff;
+  position: relative;
+  flex: 0 0 auto;
+}
+.vx-titularBtn.is-on .vx-titularDot{
+  border-color: var(--vx-accent);
+}
+.vx-titularBtn.is-on .vx-titularDot::after{
+  content:"";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--vx-accent);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.vx-titularText{
+  text-align: left;
+  font-size: 13px;
+}
+
+/* hint */
+.vx-hint{
+  margin: 10px 2px 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(20,30,40,.55);
+}
+
+/* ===== Summary ===== */
+.vx-right{
+  position: sticky;
+  top: 14px;
+}
+
+.vx-summary{
+  background: var(--vx-card);
+  border-radius: 22px;
+  box-shadow: var(--vx-shadow);
+  border: 1px solid rgba(0,0,0,.04);
+  padding: 18px 18px 16px;
+}
+
+.vx-summaryTitle{
+  font-size: 18px;
+  font-weight: 900;
+  color: rgba(12, 27, 42, .92);
+}
+
+.vx-summaryPlan{
+  padding: 14px 0 8px;
+  text-align: center;
+}
+.vx-summaryPlanName{
+  font-size: 26px;
+  font-weight: 900;
+  color: rgba(12, 27, 42, .92);
+}
+
+.vx-summaryDivider{
+  height: 1px;
+  background: rgba(0,0,0,.08);
+  margin: 12px 0;
+}
+
+.vx-summarySectionTitle{
+  font-size: 14px;
+  font-weight: 900;
+  color: rgba(0, 138, 207, .95);
+  margin-bottom: 10px;
+}
+
+.vx-summaryRow{
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  align-items: start;
+}
+
+.vx-summaryK{
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(20,30,40,.55);
+}
+
+.vx-summaryV{
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(20,30,40,.86);
+}
+
+.vx-days{
+  color: rgba(0, 157, 140, .95);
+}
+
+.vx-total{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 900;
+  font-size: 18px;
+  color: rgba(0, 157, 140, .95);
+  margin: 8px 0 14px;
+}
+
+.vx-cta{
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vx-primary);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(44, 31, 189, .22);
+  transition: transform .12s ease, opacity .12s ease;
+}
+.vx-cta:hover{ opacity: .93; }
+.vx-cta:active{ transform: translateY(1px); }
+.vx-cta.is-disabled{
+  opacity: .45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.vx-lock{
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(20,30,40,.55);
+}
+.vx-lockIco{ opacity: .85; }
+
+/* ===== Modal ===== */
+.vx-modal{
+  padding: 10px 6px;
+  text-align: center;
+}
+.vx-modal h2{
+  margin: 0 0 10px;
+  font-weight: 900;
+  color: rgba(12, 27, 42, .92);
+}
+.vx-modal p{
+  margin: 0 0 16px;
+  font-weight: 700;
+  color: rgba(20,30,40,.62);
+  line-height: 1.45;
+}
+.vx-modalActions{
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.vx-modalGhost{
+  border: 0;
+  background: rgba(0,0,0,.06);
+  color: rgba(20,30,40,.78);
+  font-weight: 900;
+  padding: 12px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.vx-modalPrimary{
+  border: 0;
+  background: var(--vx-accent);
+  color: #fff;
+  font-weight: 900;
+  padding: 12px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px){
+  .vx-grid{
+    grid-template-columns: 1fr 340px;
+  }
+}
+
+@media (max-width: 980px){
+  .vx-grid{
+    grid-template-columns: 1fr;
+  }
+  .vx-right{
+    position: static;
+  }
+  .vx-summary{
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 680px){
+  .vx-stepper{
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .vx-line{ width: 36px; }
+  .vx-row2{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ======= TU CSS EXISTENTE (tal como lo tenías) ======= */
+
+.Viajeros {
+  width: 100%;
+  height: 100%;
+}
+
+.datos-viajero-section {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.viajeros-left-section {
+  width: 60%;
+  padding: 20px;
+}
+
+.viajeros-rigth-section {
+  width: 40%;
+  padding: 20px;
+}
+
+.titulo-datos p {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.card-datos-viajero,
+.card-contacto-emergencia,
+.card-resumen {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.titulo-card-viajero p {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.form-card-datos {
+  margin-top: 14px;
+}
+
+.form-datos-sec1,
+.form-datos-sec2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.input-container-datos {
+  position: relative;
+}
+
+.input-container-datos input {
+  width: 100%;
+  border-radius: 28px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 14px 16px;
+  outline: none;
+  font-weight: 600;
+  background: #f7f7f7;
+}
+
+.input-container-datos label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(0, 0, 0, 0.45);
+  font-weight: 700;
+  pointer-events: none;
+  transition: all 0.15s ease;
+}
+
+.input-container-datos input:focus + label,
+.input-container-datos input:not(:placeholder-shown) + label {
+  top: 8px;
+  transform: translateY(0);
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.error-input {
+  border: 1px solid #ff4d4f !important;
+  background: rgba(255, 77, 79, 0.06) !important;
+}
+
+.error-message {
+  margin: 6px 0 0;
+  color: #ff4d4f;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.titular-viajero {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.custom-checkbox-titular {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.custom-checkbox-titular input {
+  display: none;
+}
+
+.custom-checkbox-titular .checkmark {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  background: #fff;
+  position: relative;
+}
+
+.custom-checkbox-titular input:checked + .checkmark {
+  border-color: #009c8c;
+  background: rgba(0, 156, 140, 0.12);
+}
+
+.custom-checkbox-titular input:checked + .checkmark::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0px;
+  width: 6px;
+  height: 12px;
+  border: solid #009c8c;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox-label {
+  font-weight: 800;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.titulo-resumen-compra p {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.plan-contratado h1 {
+  font-size: 20px;
+  font-weight: 900;
+  margin: 0;
+}
+
+.detalles-plan-contratado h1 {
+  font-size: 14px;
+  font-weight: 900;
+  margin: 16px 0 10px;
+  opacity: 0.75;
+}
+
+.precio-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-weight: 900;
+  font-size: 18px;
+  color: #009c8c;
+}
+
+.button-continuar button {
+  width: 100%;
+  border: none;
+  padding: 14px 16px;
+  border-radius: 999px;
+  font-weight: 900;
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+.button-continuar button.active {
+  background: #2b2bbf;
+  color: #fff;
+}
+
+.button-continuar button.disabled {
+  background: rgba(43, 43, 191, 0.25);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.volver-btn {
+  padding: 10px 16px;
+}
+
+/* ======= AÑADIDOS PARA EL NUEVO SELECTOR (Home/Planes style) ======= */
+
+/* Asegura que el "input button" del selector ocupe el ancho del contenedor */
+.asi-Wrap {
+  width: 100%;
+}
+
+.asi-Wrap .asi-inputBtn {
+  width: 100%;
+}
+
+/* Subir el panel por encima de cards/modals */
+.asi-panel {
+  z-index: 9999;
+}
+
+/* Estado error del selector (borde rojo como tus inputs) */
+.asi-inputBtn.asi-error {
+  border: 1px solid #ff4d4f !important;
+  background: rgba(255, 77, 79, 0.06) !important;
+}
+
+/* DocumentTypeSelect dentro de Viajeros (para que se vea como un input) */
+.vx-docSelect.asi-wrap {
+  width: 100%;
+  flex: 1;
+}
+
+.vx-field .vx-docSelect .asi-inputBtn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  height: 100%;
+}
+
+.vx-field .vx-docSelect .asi-text {
+  width: 100%;
+  text-align: left;
+}
+
+/* Si quieres que el dropdown salga con buen z-index sobre cards/modales */
+.vx-field .vx-docSelect .asi-popover {
+  z-index: 9999;
+}
+
+/* --- FIX stacking: que el popover nunca quede debajo del card de emergencia --- */
+.vx-docSelect.asi-wrap.is-open {
+  position: relative;
+  z-index: 999999; /* por encima de cards y sombras */
+}
+
+.vx-docSelect.asi-wrap.is-open .asi-popover {
+  z-index: 1000000;
+}
+
+/* --- Single select look: radio (no checkbox multi) --- */
+.vx-docSelect .asi-check {
+  border-radius: 999px;              /* círculo */
+  background: transparent;
+  border: 2px solid rgba(0,0,0,.18);
+  color: transparent;                 /* el punto solo cuando está on */
+  width: 22px;
+  height: 22px;
+}
+
+.vx-docSelect .asi-check.on {
+  border-color: var(--vx-accent);
+  background: rgba(0,157,140,.10);
+  color: var(--vx-accent);
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* 🔥 Evita que el dropdown quede por detrás: el card que contiene el select se pone arriba y sin recorte */
+.vx-card.vx-card--selectOpen {
+  overflow: visible;
+  position: relative;
+  z-index: 999999;
+}
+
+/* Z-index extra para el popover en esta vista (por si otro stacking context molesta) */
+.vx-docSelect .asi-popover {
+  z-index: 1000000 !important;
+}
+
+/* ===== PhoneInput dentro de vx-field (mantener la fila y el estilo pill) ===== */
+.vx-field .phn-wrap {
+  width: 100%;
+  flex: 1;
+}
+
+.vx-field .phn-inputRow {
+  width: 100%;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  min-height: 44px; /* igual al pill */
+}
+
+.vx-field .phn-countryBtn {
+  height: 44px;
+}
+
+.vx-field .phn-number {
+  width: 100%;
+  border: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(20,30,40,.88);
+}
+
+.vx-field .phn-number::placeholder{
+  color: rgba(50,60,70,.55);
+  font-weight: 700;
+}
+
+/* Popover arriba de todo (por si abre lista de países) */
+.vx-field .phn-popover {
+  z-index: 1000000;
+}
+
+/* ===== SOLO VIAJEROS: PhoneInput dropdown hacia arriba ===== */
+#Viajeros-seccion .phn-popover {
+  top: auto !important;
+  bottom: calc(100% + 10px) !important; /* abre hacia arriba */
+  left: 0;
+  z-index: 1000000 !important;
+}
+
+/* opcional: si quieres que el panel no quede gigante y sea más “controlado” */
+#Viajeros-seccion .phn-panel {
+  max-height: 520px;
+}
+
+/* ===== DateRangeInput dentro de vx-field (mismo estilo pill) ===== */
+.vx-field .drp-wrap {
+  width: 100%;
+  flex: 1;
+}
+
+.vx-field .drp-inputBtn {
+  width: 100%;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.vx-field .drp-text {
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(20,30,40,.88);
+}
+
+.vx-field .drp-text:not(.has-value) {
+  color: rgba(50,60,70,.55);
+  font-weight: 700;
+}
+
+/* Popover arriba del card */
+#Viajeros-seccion .drp-popover,
+#Viajeros-seccion .drp-panel {
+  z-index: 1000000 !important;
+}
+
+.vx-docSelect.asi-wrap{
+  display: flex;
+  align-items: center;
+  text-align: center;
+}  
+
+.drp-monthPick{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.drp-sel{
+  border: 1px solid rgba(0,0,0,.10);
+  background: rgba(255,255,255,.85);
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 13px;
+  outline: none;
+}
+/* ✅ SOLO en ValidarVoucher: quitar el border-radius inferior del navbar */
+#Viajeros-seccion .cs-navbar {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}

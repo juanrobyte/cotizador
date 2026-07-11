@@ -1,0 +1,341 @@
+.cs-footer {
+  background: #0aa394;
+  color: #ffffff;
+  width: 100%;
+}
+
+.cs-footer__wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.cs-footer__brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 360px;
+  padding-left: 0;
+  margin-left: -60px; 
+}
+
+.cs-footer__logo {
+  width: 368px; 
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+.cs-footer__middle {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;  
+}
+
+.cs-footer__cols {
+  display: flex;
+  align-items: center; 
+  justify-content: center;
+  gap: 110px;
+}
+
+.cs-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.cs-footer__title {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 4px;
+  letter-spacing: 0.2px;
+}
+
+.cs-footer__title--small {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.cs-footer__link {
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.2;
+  width: fit-content;
+}
+
+.cs-footer__link:hover {
+  text-decoration: underline;
+}
+
+/* Atención al cliente */
+.cs-footer__info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.cs-footer__contactRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+}
+
+.cs-footer__icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+.cs-footer__infoRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.cs-footer__muted {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+}
+
+
+.cs-footer__right {
+  flex: 0 0 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.cs-footer__newsletter {
+  width: 100%;
+  max-width: 360px;
+  height: 40px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+
+.cs-footer__mailIcon {
+  position: absolute;
+  left: 16px;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+.cs-footer__input {
+  border: none !important;
+  outline: none !important;
+  padding: 0 62px 0 54px !important;
+  width: 100% !important;
+  height: 100% !important;
+  font-size: 12.5px !important;
+  letter-spacing: 0.4px !important;
+  color: #0b0f14;
+}
+
+.cs-footer__input::placeholder {
+  color: rgba(11, 15, 20, 0.55);
+  font-weight: 700;
+  text-align: center;
+}
+
+.cs-footer__send {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px; 
+  height: 30px;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+}
+
+/* .cs-footer__send:hover {
+  filter: brightness(1.05);
+} */
+
+.cs-footer__sendIcon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Social */
+.cs-footer__social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cs-footer__socialText {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  opacity: 0.95;
+}
+
+.cs-footer__socialBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+}
+
+.cs-footer__socialBtn img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}
+
+.cs-footer__socialBtn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Bottom */
+.cs-footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  margin-top: 14px;
+}
+
+.cs-footer__bottomWrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 18px 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cs-footer__bottomWrap a,
+.cs-footer__bottomWrap span {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+/* 3 columnas centradas visualmente */
+.cs-footer__bottomLeft,
+.cs-footer__bottomCenter,
+.cs-footer__bottomRight {
+  flex: 1;
+}
+
+.cs-footer__bottomLeft { text-align: left; }
+.cs-footer__bottomCenter { text-align: center; }
+.cs-footer__bottomRight { text-align: right; }
+
+.cs-footer__bottomWrap a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   Responsive
+   ========================= */
+@media (max-width: 1100px) {
+  .cs-footer__wrap {
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 28px 16px 14px;
+  }
+
+  .cs-footer__brand {
+    flex: unset;
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .cs-footer__middle {
+    width: 100%;
+  }
+
+  .cs-footer__cols {
+    width: 100%;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .cs-footer__right {
+    flex: unset;
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cs-footer__newsletter {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cs-footer__logo {
+    width: 260px;
+  }
+
+  .cs-footer__cols {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .cs-footer__col {
+    align-items: center;
+    text-align: center;
+  }
+
+  .cs-footer__infoRow {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cs-footer__contactRow {
+    justify-content: center;
+  }
+
+  .cs-footer__bottomWrap {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cs-footer__bottomLeft,
+  .cs-footer__bottomCenter,
+  .cs-footer__bottomRight {
+    flex: unset;
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,0 +1,2422 @@
+@font-face {
+  font-family: "Montserrat";
+  src: local("Montserrat"),
+    url(./static/Fonts/Montserrat-Medium.ttf) format("truetype");
+}
+
+@font-face {
+  font-family: "MontserratB";
+  src: local("MontserratB"),
+    url(./static/Fonts/Montserrat-Bold.ttf) format("truetype");
+}
+
+#planesC {
+  background: #f5fbff;
+}
+
+/* Page shell */
+.planesPage {
+  min-height: 100vh;
+  background: radial-gradient(1200px 500px at 50% 0%,
+      rgba(0, 183, 235, 0.22),
+      rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, #eaf7ff 0%, #f7fdff 35%, #f5fbff 100%);
+  font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+
+/* Hero */
+.planesHero {
+  width: 100%;
+  padding: 36px 0 22px;
+  background:
+    radial-gradient(1200px 420px at 50% 0%, rgba(0, 183, 235, 0.45), rgba(0, 183, 235, 0) 60%),
+    linear-gradient(180deg, rgba(0, 183, 235, 0.06) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.planesHeroInner {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.heroBrand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.heroBrand img {
+  height: 34px;
+  filter: drop-shadow(0 8px 18px rgba(0, 183, 235, 0.20));
+}
+
+.planesHero h1 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 44px);
+  line-height: 1.1;
+  color: #0a3e52;
+  font-family: "MontserratB";
+  letter-spacing: -0.02em;
+}
+
+.planesHero p {
+  margin: 10px 0 0;
+  font-size: clamp(14px, 1.5vw, 18px);
+  color: rgba(10, 62, 82, 0.75);
+}
+
+/* Top section */
+.planesTop {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+  padding: 10px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Stepper */
+.planesStepper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  user-select: none;
+}
+
+.planesStepper .step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(10, 62, 82, 0.55);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.planesStepper .step .dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(10, 62, 82, 0.25);
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 30px rgba(0, 183, 235, 0.10);
+  position: relative;
+}
+
+.planesStepper .step.isDone .dot {
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  border-color: rgba(0, 183, 235, 0.65);
+}
+
+.planesStepper .step.isDone .dot::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.planesStepper .step.isActive .dot {
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  border-color: rgba(0, 183, 235, 0.65);
+}
+
+.planesStepper .step.isActive .dot::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.planesStepper .line {
+  width: 52px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(0, 183, 235, 0.22);
+}
+
+/* Quote pill */
+.quotePill {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 18px 48px rgba(10, 62, 82, 0.10);
+  border-radius: 26px;
+  padding: 14px 16px;
+  backdrop-filter: blur(10px);
+}
+
+.pillRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pillRowMobileDates {
+  margin-top: 10px;
+}
+
+.pillItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 190px;
+}
+
+.pillIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 183, 235, 0.10);
+  color: #007ea3;
+}
+
+.pillText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pillLabel {
+  font-size: 12px;
+  color: rgba(10, 62, 82, 0.55);
+  font-weight: 700;
+}
+
+.pillValue {
+  font-size: 15px;
+  color: #0a3e52;
+  font-weight: 800;
+}
+
+.pillDivider {
+  width: 1px;
+  height: 32px;
+  background: rgba(10, 62, 82, 0.12);
+}
+
+.pillActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pillBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(10, 62, 82, 0.10);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 10px 14px;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 183, 235, 0.12);
+  cursor: pointer;
+  font-weight: 800;
+  color: #0a3e52;
+}
+
+.pillBtn img {
+  width: 22px;
+  height: 22px;
+}
+
+.pillBtnSecondary {
+  background: rgba(0, 183, 235, 0.08);
+}
+
+.pillBtnIcon {
+  width: 20px;
+  height: 20px;
+  color: #0a3e52;
+  flex: 0 0 auto;
+}
+.pillBtnLabel {
+  font-weight: 900;
+}
+
+.hideOnMobile {
+  display: flex;
+}
+
+/* Layout */
+.planesLayout {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 18px;
+  padding: 12px 0 90px;
+}
+
+.planesSidebar {
+
+  top: 18px;
+  align-self: start;
+}
+
+.planesResults {
+  min-width: 0;
+}
+
+.resultsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 2px 14px;
+}
+
+.resultsCount {
+  color: rgba(10, 62, 82, 0.75);
+  font-weight: 800;
+} 
+
+/* Filters */
+.filtersCard {
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  border-radius: 22px;
+  box-shadow: 0 18px 48px rgba(10, 62, 82, 0.10);
+  padding: 18px 16px;
+  backdrop-filter: blur(10px);
+}
+
+.filtersHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.filtersHeader h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #0a3e52;
+  font-family: "MontserratB";
+}
+
+.filtersClearLink {
+  border: none;
+  background: transparent;
+  color: #0b8fb4;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.filtersClearLink:hover {
+  background: rgba(0, 183, 235, 0.10);
+}
+
+.filtersGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(10, 62, 82, 0.08);
+}
+
+.filtersGroup:first-of-type {
+  border-top: none;
+  padding-top: 6px;
+}
+
+.filtersLabel {
+  font-size: 13px;
+  font-weight: 900;
+  color: rgba(10, 62, 82, 0.70);
+}
+
+.filtersSelectWrap {
+  position: relative;
+  width: 100%;
+}
+
+.filtersSelect {
+  width: 100%;
+  border-radius: 14px;
+  padding: 12px 44px 12px 14px; /* espacio para el chevron */
+  border: 1px solid rgba(10, 62, 82, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  font-weight: 800;
+  color: #0a3e52;
+
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.selectChevron {
+  position: absolute;
+  right: 14px; /* separado del borde */
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: rgba(10, 62, 82, 0.70);
+}
+
+.filtersMinMax {
+  display: flex;
+  gap: 10px;
+}
+
+.minmax {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid rgba(10, 62, 82, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  padding: 8px 12px; /* menos alto */
+}
+
+.minmax span {
+  font-size: 11px;
+  font-weight: 900;
+  color: rgba(10, 62, 82, 0.55);
+}
+
+.minmax input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-weight: 900;
+  color: #0a3e52;
+  font-size: 14px;
+  height: 10px; /* menos alto */
+}
+
+.minmax input[type="number"]::-webkit-outer-spin-button,
+.minmax input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Quitar flechas en Firefox */
+.minmaxinput[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield; /* estándar */
+}
+
+.filtersChecks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.checkRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 800;
+  color: rgba(10, 62, 82, 0.80);
+}
+
+.checkRow input {
+  width: 18px;
+  height: 18px;
+  accent-color: #00b7eb;
+}
+
+.filtersPrimaryBtn {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 16px;
+  font-weight: 900;
+  color: white;
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.22);
+  cursor: pointer;
+}
+
+/* Plans */
+.plansGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.planCard {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  border-radius: 26px;
+  box-shadow: 0 18px 48px rgba(10, 62, 82, 0.10);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.planCardTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 18px 12px;
+}
+
+.planBrand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 240px;
+}
+
+.planBrand img {
+  height: 36px;
+  filter: drop-shadow(0 10px 22px rgba(0, 183, 235, 0.18));
+}
+
+.planBrandMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-left: 5px;
+}
+
+.planName {
+  font-size: 20px;
+  font-weight: 900;
+  color: #0a3e52;
+}
+
+.planSub {
+  font-size: 13px;
+  color: rgba(10, 62, 82, 0.65);
+  font-weight: 800;
+}
+
+.planTopRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.badgeRecommended {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 999px 0 0 999px;
+  color: white;
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.90), rgba(0, 156, 200, 0.90));
+}
+
+.badgeRecommended img {
+  height: 16px;
+}
+
+.badgeText {
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.planCardBody {
+  padding: 6px 18px 14px;
+  border-top: 1px solid rgba(10, 62, 82, 0.08);
+}
+
+.coverageRow {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(10, 62, 82, 0.07);
+}
+
+.coverageRow:last-of-type {
+  border-bottom: none;
+}
+
+.coverageLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.coverageIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 183, 235, 0.10);
+  color: #007ea3;
+  font-weight: 900;
+}
+
+.coverageTitle {
+  font-weight: 900;
+  color: rgba(10, 62, 82, 0.88);
+}
+
+.coverageRight {
+  display: flex;
+  flex-direction: column;
+}
+
+.coverageValue {
+  text-align: right;
+  font-weight: 900;
+  color: rgba(10, 62, 82, 0.78);
+}
+
+.planEmptyFeatured {
+  padding: 12px 0;
+  color: rgba(10, 62, 82, 0.65);
+  font-weight: 700;
+}
+
+.planLinks {
+  display: flex;
+  gap: 14px;
+  padding-top: 12px;
+  flex-wrap: wrap;
+}
+
+.linkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 900;
+  color: #0b8fb4;
+  padding: 8px 0;
+}
+
+.linkBtn img {
+  height: 20px;
+}
+
+.planCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px 18px;
+  border-top: 1px solid rgba(10, 62, 82, 0.08);
+}
+
+.ctaBtn {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 24px;
+  font-weight: 900;
+  color: white;
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.20);
+  cursor: pointer;
+}
+
+.compareToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  color: rgba(10, 62, 82, 0.80);
+}
+
+.compareToggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: #00b7eb;
+}
+
+/* Compare bar bottom */
+.compareBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.compareBarInner {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.80);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow: 0 18px 48px rgba(10, 62, 82, 0.12);
+  border-radius: 999px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: all;
+  backdrop-filter: blur(10px);
+}
+
+.comparePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(10, 62, 82, 0.80);
+  font-weight: 900;
+}
+
+.comparePill span {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(0, 183, 235, 0.14);
+  color: #0a3e52;
+}
+
+.compareRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.compareClear {
+  border: none;
+  background: transparent;
+  color: rgba(10, 62, 82, 0.60);
+  font-weight: 900;
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: 999px;
+}
+
+.compareClear:hover {
+  background: rgba(10, 62, 82, 0.06);
+}
+
+.compareGo {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 900;
+  color: white;
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  cursor: pointer;
+}
+
+/* Drawer (mobile) */
+.planesDrawer {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.planesDrawer.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.drawerOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 62, 82, 0.35);
+  backdrop-filter: blur(2px);
+}
+
+.drawerPanel {
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 251, 255, 0.98);
+  border-radius: 0;
+  box-shadow: 0 -22px 60px rgba(10, 62, 82, 0.22);
+  padding: 1.0em 1.0em 1.2em;
+  overflow: auto;
+  font-size: 1em;
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.drawerHeader h3 {
+  margin: 0;
+  font-family: "MontserratB";
+  color: #0a3e52;
+}
+
+.drawerClose {
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(10, 62, 82, 0.10);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 900;
+  color: #0a3e52;
+}
+
+.drawerFooter {
+  padding-top: 12px;
+}
+
+.drawerApply {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 16px;
+  font-weight: 900;
+  color: white;
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.22);
+  cursor: pointer;
+}
+
+/* Compare modal (content) */
+.compareModal {
+  padding: 6px 0 0;
+}
+
+.compareTabs {
+  padding: 8px 0 14px;
+}
+
+.compareTab {
+  border: 1px solid rgba(10, 62, 82, 0.10);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 900;
+  color: rgba(10, 62, 82, 0.70);
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.compareTab.active {
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  color: white;
+  border-color: rgba(0, 183, 235, 0.55);
+}
+
+.comparePlansTop {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 8px 0 14px;
+}
+
+.comparePlanMini {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(10, 62, 82, 0.08);
+  border-radius: 18px;
+  padding: 12px 12px;
+}
+
+.comparePlanMini img {
+  height: 26px;
+}
+
+.miniName {
+  margin-top: 8px;
+  font-weight: 900;
+  color: #0a3e52;
+}
+
+.miniPrice {
+  margin-top: 4px;
+  font-weight: 900;
+  color: rgba(10, 62, 82, 0.70);
+}
+
+.miniBuy {
+  margin-top: 10px;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 900;
+  color: white;
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  cursor: pointer;
+  width: 100%;
+}
+
+.compareList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.compareRowLine {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(10, 62, 82, 0.08);
+  border-radius: 18px;
+  padding: 12px;
+}
+
+.compareRowTitle {
+  font-weight: 900;
+  color: #0a3e52;
+  margin-bottom: 8px;
+}
+
+.compareRowValues {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.compareCell {
+  background: rgba(0, 183, 235, 0.06);
+  border: 1px solid rgba(0, 183, 235, 0.10);
+  border-radius: 14px;
+  padding: 10px;
+  font-weight: 900;
+}
+
+.included {
+  color: #0a3e52;
+}
+
+.notIncluded {
+  color: rgba(10, 62, 82, 0.55);
+}
+
+.compareEmpty {
+  padding: 18px 6px;
+  color: rgba(10, 62, 82, 0.70);
+  font-weight: 800;
+}
+
+/* Benefits list inside modal */
+.benefitLine {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 2px;
+  border-bottom: 1px solid rgba(10, 62, 82, 0.08);
+}
+
+.benefitName {
+  font-weight: 900;
+  color: rgba(10, 62, 82, 0.85);
+}
+
+.benefitValue {
+  font-weight: 900;
+}
+
+.benefitValue.ok {
+  color: #0a3e52;
+}
+
+.benefitValue.no {
+  color: rgba(10, 62, 82, 0.55);
+}
+
+/* Slick arrows (keep from your existing setup) */
+.sliderex .slick-arrow {
+  background: rgba(255, 255, 255, 0.85) !important;
+  z-index: 3;
+  border-radius: 999px;
+}
+
+.sliderex .slick-arrow:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .planesLayout {
+    grid-template-columns: 1fr;
+    padding-bottom: 110px;
+  }
+
+  .planesSidebar {
+    display: none;
+  }
+
+  .hideOnMobile {
+    display: none;
+  }
+
+  .pillActions {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+
+  .pillItem {
+    min-width: unset;
+    flex: 1;
+  }
+
+  .planCardTop {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .planTopRight {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .compareBar {
+    bottom: 10px;
+  }
+
+  .comparePlansTop,
+  .compareRowValues {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.onlyMobile {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  .onlyMobile {
+    display: inline-flex;
+  }
+}
+
+
+/* Benefits modal redesign */
+.benefitsModalWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+  max-height: 78vh;
+  overflow: hidden;
+}
+
+.benefitsModalHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.8em 0.2em;
+  border-bottom: 1px solid rgba(10, 62, 82, 0.08);
+}
+
+.benefitsTitle .btName {
+  font-family: "MontserratB";
+  font-size: 1.35em;
+  color: #0a3e52;
+}
+
+.benefitsTitle .btPrice {
+  margin-top: 0.2em;
+  font-weight: 900;
+  color: rgba(10, 62, 82, 0.72);
+}
+
+.btCta {
+  border: none;
+  border-radius: 999px;
+  padding: 0.85em 1.2em;
+  font-weight: 900;
+  color: white;
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.benefitsModalWrap .modalBody {
+  overflow: auto;
+  padding-right: 0.3em;
+}
+
+.benefitLine {
+  padding: 0.9em 0.2em;
+}
+
+@media (max-width:900px) {
+  .benefitsModalWrap {
+    max-height: 86vh;
+  }
+
+  .benefitsModalHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .btCta {
+    width: 100%;
+  }
+}
+
+
+/* =========================
+   Know Modal (frame-consistent)
+   ========================= */
+
+/* si quieres un poco más ancho como la captura */
+.pkDialog{
+  width: min(1100px, calc(100vw - 36px));
+}
+
+/* “brand” tipo info, usando el mismo lenguaje visual del frame */
+.pkBrand{
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.72);
+  border: 1px solid rgba(255,255,255,0.85);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 18px 44px rgba(0, 183, 235, 0.14);
+
+  font-weight: 1000;
+  font-size: 26px;
+  color: rgba(10, 62, 82, 0.90);
+}
+
+/* el body con un poquito más de aire */
+.pkBody{
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+/* card interna como tu 2da foto */
+.pkCard{
+  border-radius: 1.35em;
+  background: rgba(255,255,255,0.58);
+  border: 1px solid rgba(10, 62, 82, 0.10);
+  box-shadow: 0 18px 40px rgba(10, 62, 82, 0.10);
+  overflow: hidden;
+}
+
+/* scroll interno */
+.pkScroll{
+  max-height: 46vh;
+  overflow: auto;
+  padding: 1.05em 1.05em 1.15em;
+  color: rgba(10, 62, 82, 0.85);
+  line-height: 1.6;
+}
+
+/* formateo de HTML común */
+.pkScroll p{ margin: 0.55em 0; }
+
+/* timeline + checks (igual a lo que te gustó) */
+.pkScroll ul{
+  list-style: none;
+  padding-left: 0;
+  margin: 0.15em 0;
+  position: relative;
+}
+
+.pkScroll ul::before{
+  content:"";
+  position:absolute;
+  left: 1.15em;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 2px;
+  background: rgba(10, 62, 82, 0.10);
+  border-radius: 999px;
+}
+
+.pkScroll li{
+  position: relative;
+  padding: 0.55em 0 0.55em 3.2em;
+  margin: 0.25em 0;
+}
+
+.pkScroll li::before{
+  content:"✓";
+  position:absolute;
+  left: 0.45em;
+  top: 0.55em;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight: 1000;
+  color: white;
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  box-shadow: 0 10px 18px rgba(0, 183, 235, 0.25);
+}
+
+@media (max-width: 900px){
+  .pkScroll{ max-height: 56vh; }
+}
+
+
+/* Compare modal improvements */
+.compareModal {
+  max-height: 78vh;
+  overflow: auto;
+  padding-right: 0.3em;
+}
+
+.compareCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+
+.cellPlanTag {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.25em 0.6em;
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 900;
+  background: rgba(0, 183, 235, 0.14);
+  color: rgba(10, 62, 82, 0.85);
+}
+
+@media (max-width:900px) {
+  .compareModal {
+    max-height: 86vh;
+  }
+}
+
+
+/* Edit quote modal */
+.editQuoteWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  max-height: 78vh;
+}
+
+.editQuoteHeader {
+  padding: 0.9em 0.2em;
+  border-bottom: 1px solid rgba(10, 62, 82, 0.08);
+}
+
+.editQuoteTitle {
+  font-family: "MontserratB";
+  font-size: 1.25em;
+  color: #0a3e52;
+}
+
+.editQuoteSub {
+  margin-top: 0.35em;
+  font-weight: 800;
+  color: rgba(10, 62, 82, 0.65);
+  font-size: 0.95em;
+  line-height: 1.35;
+}
+
+.editQuoteError {
+  background: rgba(255, 76, 76, 0.10);
+  border: 1px solid rgba(255, 76, 76, 0.20);
+  color: rgba(130, 15, 15, 0.90);
+  padding: 0.8em 0.9em;
+  border-radius: 1em;
+  font-weight: 900;
+}
+
+.editQuoteGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9em;
+}
+
+.eqField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  border: 1px solid rgba(10, 62, 82, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 1em;
+  padding: 0.85em 0.9em;
+}
+
+.eqField span {
+  font-size: 0.85em;
+  font-weight: 900;
+  color: rgba(10, 62, 82, 0.60);
+}
+
+.eqField input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-weight: 900;
+  color: #0a3e52;
+  font-size: 1em;
+}
+
+.editQuoteActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8em;
+  padding-top: 0.2em;
+}
+
+.eqGhost {
+  border: 1px solid rgba(10, 62, 82, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  color: #0a3e52;
+  font-weight: 900;
+  border-radius: 999px;
+  padding: 0.85em 1.2em;
+  cursor: pointer;
+}
+
+.eqPrimary {
+  border: none;
+  border-radius: 999px;
+  padding: 0.85em 1.2em;
+  font-weight: 900;
+  color: white;
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  cursor: pointer;
+}
+
+@media (max-width:900px) {
+  .editQuoteWrap {
+    max-height: 86vh;
+  }
+
+  .editQuoteGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .editQuoteActions {
+    flex-direction: column;
+  }
+
+  .eqGhost,
+  .eqPrimary {
+    width: 100%;
+  }
+}
+
+
+.benefitsModalTabs {
+  padding: 0.2em 0 0.6em;
+}
+
+.benefitsBodyScroll {
+  overflow: auto;
+  padding-right: 0.3em;
+}
+
+.filtersMinMax {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.minmax {
+  min-width: 0;
+}
+
+.minmax input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 420px) {
+  .filtersMinMax {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Quote pill edit mode --- */
+.quotePillEditing {
+  border-radius: 22px;
+}
+
+.pillRowEditHead {
+  align-items: center;
+}
+
+.pillBtnPrimary {
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  color: white;
+  border-color: rgba(0, 183, 235, 0.35);
+}
+
+.quoteEditError {
+  margin-top: 12px;
+  background: rgba(255, 76, 76, 0.10);
+  border: 1px solid rgba(255, 76, 76, 0.20);
+  color: rgba(130, 15, 15, 0.90);
+  padding: 0.8em 0.9em;
+  border-radius: 14px;
+  font-weight: 900;
+}
+
+.quoteEditGrid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.quoteEditField {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(10, 62, 82, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  padding: 12px 12px;
+  min-width: 0;
+}
+
+.quoteEditField.is-error {
+  border-color: rgba(255, 76, 76, 0.55);
+  box-shadow: 0 0 0 3px rgba(255, 76, 76, 0.10);
+}
+
+.quoteEditIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 183, 235, 0.10);
+  color: #007ea3;
+  flex: 0 0 auto;
+}
+
+.quoteEditInner {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .quoteEditGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   FIX: dropdowns detrás del sidebar/filtros
+   ========================= */
+
+/* Sube la capa del formulario/top card */
+.planesHero,
+.planesTop,
+.quotePill {
+  position: relative;
+  z-index: 50;
+  overflow: visible;
+  /* importante: que el dropdown pueda “salir” */
+}
+
+/* Baja la capa del sidebar sticky */
+.planesSidebar {
+  z-index: 10;
+}
+
+/* El card de filtros no debe estar por encima de los dropdowns */
+.filtersCard {
+  position: relative;
+  z-index: 1;
+}
+
+/* Si tus selects son react-select (lo más probable):
+   fuerza el menú por encima de todo */
+.react-select__menu,
+.react-select__menu-portal,
+.select__menu,
+.select__menu-portal {
+  z-index: 9999 !important;
+}
+
+/* =========================
+   FIX: filtros por encima de la Modal
+   (subimos la capa de la modal a lo más alto)
+   ========================= */
+
+/* Modal overlays típicos (dependiendo de cómo esté hecho tu componente Modal) */
+.ReactModal__Overlay,
+.modalOverlay,
+.modal-overlay,
+.modal-backdrop,
+.modalBackdrop {
+  z-index: 99990 !important;
+}
+
+/* Modal content */
+.ReactModal__Content,
+.modalContent,
+.modal-content {
+  z-index: 99991 !important;
+}
+
+/* Asegura que el sidebar nunca compita con modales */
+.planesSidebar {
+
+  top: 18px;
+  z-index: 5;
+  /* bajo */
+}
+
+.filtersCard {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =========================
+   Plan Details Modal (new frame UI)
+   ========================= */
+.pdOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  /* por encima de todo */
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.pdBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 62, 82, 0.28);
+  backdrop-filter: blur(6px);
+}
+
+.pdDialog {
+  position: relative;
+  width: min(980px, calc(100vw - 36px));
+  max-height: min(84vh, 760px);
+  min-height: min(84vh, 760px);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 28px;
+  box-shadow: 0 30px 90px rgba(10, 62, 82, 0.25);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdClose {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(10, 62, 82, 0.10);
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  font-weight: 900;
+  color: rgba(10, 62, 82, 0.70);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.pdClose:hover {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.pdPlanName {
+  font-family: "MontserratB";
+  font-size: 22px;
+  color: #0a3e52;
+  letter-spacing: -0.02em;
+}
+
+.pdPrice {
+  font-family: "MontserratB";
+  font-size: 20px;
+  color: rgba(0, 156, 200, 0.95);
+}
+
+.pdSubtitle {
+  font-weight: 800;
+  color: rgba(10, 62, 82, 0.65);
+  font-size: 13px;
+}
+
+.pdTab.active {
+  background: linear-gradient(180deg, #00b7eb 0%, #06a6d6 100%);
+  border: 1px solid rgba(0, 183, 235, 0.35);
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(0, 183, 235, 0.24);
+}
+
+.pdBody {
+  padding: 12px 16px;
+  overflow: auto;
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+}
+
+.pdList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pdRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(10, 62, 82, 0.08);
+  box-shadow: 0 14px 38px rgba(10, 62, 82, 0.06);
+}
+
+.pdLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pdIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(0, 183, 235, 0.12);
+  color: rgba(0, 126, 163, 1);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  flex: 0 0 auto;
+}
+
+.pdName {
+  min-width: 0;
+  font-weight: 900;
+  color: rgba(10, 62, 82, 0.88);
+  line-height: 1.25;
+}
+
+.pdValue {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 900;
+  min-width: 120px;
+  text-align: center;
+}
+
+.pdValue.ok {
+  color: white;
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.18);
+}
+
+.pdValue.no {
+  color: rgba(10, 62, 82, 0.65);
+  background: rgba(10, 62, 82, 0.06);
+  border: 1px solid rgba(10, 62, 82, 0.08);
+}
+
+.pdConditions {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(10, 62, 82, 0.08);
+  border-radius: 18px;
+  padding: 14px 14px;
+  color: rgba(10, 62, 82, 0.88);
+}
+
+.pdConditionsHtml {
+  line-height: 1.55;
+}
+
+.pdConditionsHtml ul {
+  padding-left: 1.2em;
+}
+
+.pdConditionsHtml li {
+  margin: 0.45em 0;
+}
+
+.pdConditionsHtml a {
+  color: #0b8fb4;
+  font-weight: 900;
+}
+
+.pdFooter {
+  padding: 14px 18px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid rgba(10, 62, 82, 0.08);
+  background: rgba(255, 255, 255, 0.65);
+  margin-top: auto;
+}
+
+.pdNote {
+  font-weight: 800;
+  color: rgba(10, 62, 82, 0.65);
+}
+
+.pdCta {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 22px;
+  font-weight: 900;
+  color: white;
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.22);
+  cursor: pointer;
+  min-width: 160px;
+}
+
+.pdEmpty {
+  padding: 10px 2px;
+  color: rgba(10, 62, 82, 0.68);
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .pdOverlay {
+    padding: 12px;
+  }
+
+  .pdDialog {
+    width: calc(100vw - 24px);
+    max-height: 90vh;
+    border-radius: 22px;
+  }
+
+  .pdHeader {
+    padding-right: 56px;
+  }
+
+  .pdPlanName {
+    font-size: 20px;
+  }
+
+  .pdPrice {
+    font-size: 18px;
+  }
+
+  .pdValue {
+    min-width: 110px;
+    padding: 10px 14px;
+  }
+
+  .pdRow {
+    padding: 12px 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pdFooter {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px 14px;
+  }
+
+  .pdNote {
+    text-align: center;
+    font-size: 0.92em;
+    line-height: 1.25;
+  }
+
+  .pdCta {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ===== FIX Header (mejor distribución + logo no se sale) ===== */
+.pdHeader {
+  padding: 18px 72px 16px 20px;
+  /* espacio real + espacio para la X */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* ✅ usa el espacio */
+  gap: 18px;
+  border-bottom: 1px solid rgba(10, 62, 82, 0.08);
+  background:
+    radial-gradient(1200px 420px at 50% 0%, rgba(0, 183, 235, 0.22), rgba(0, 183, 235, 0) 62%),
+    linear-gradient(180deg, rgba(0, 183, 235, 0.06) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.pdBrand {
+  width: 210px;
+  height: 66px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 18px 44px rgba(0, 183, 235, 0.14);
+  overflow: hidden;
+  /* ✅ recorta cualquier overflow real */
+  padding: 8px;
+  /* ✅ evita que el logo toque bordes */
+  flex: 0 0 auto;
+}
+
+.pdBrand img {
+  width: 70%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  /* ✅ siempre dentro */
+  display: block;
+  transform: none;
+  /* ✅ quita el scale que puede causar “salida” visual */
+}
+
+.pdTitle {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ESTA es la clase real en tu CSS (no existe pdTitleTop) */
+.pdTitleRow {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 16px;
+  /* ✅ separa Plan / USD */
+  flex-wrap: wrap;
+  /* ✅ si no cabe, baja el precio sin romper */
+}
+
+/* ===== FIX Tabs (más grandes + no se desbordan) ===== */
+.pdTabs {
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(10, 62, 82, 0.06);
+  scrollbar-gutter: stable both-edges;
+  min-height: 74px;
+  box-sizing: border-box;
+}
+
+.pdTabs::-webkit-scrollbar {
+  height: 8px;
+}
+
+.pdTabs::-webkit-scrollbar-thumb {
+  background: rgba(10, 62, 82, 0.14);
+  border-radius: 999px;
+}
+
+.pdTab {
+  flex: 0 0 auto;
+  min-width: 140px;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1;
+  border: 1px solid rgba(10, 62, 82, 0.12);
+  background: rgba(255, 255, 255, 0.80);
+  color: rgba(10, 62, 82, 0.72);
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+
+@media (max-width: 900px) {
+  .pdHeader {
+    padding: 14px 56px 12px 14px;
+    gap: 14px;
+  }
+
+  .pdBrand {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    padding: 7px;
+  }
+}
+
+/* =========================
+   Compare Modal (new frame UI)
+   ========================= */
+.pcDialog {
+  /* solo para permitir ajustes específicos si los quieres */
+}
+
+.pcBody {
+  padding-top: 10px;
+}
+
+.pcPlansTop {
+  display: grid;
+  gap: 14px;
+  padding: 8px 0 14px;
+}
+
+.pcPlanCard {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(10, 62, 82, 0.08);
+  border-radius: 22px;
+  padding: 14px 14px 16px;
+  box-shadow: 0 18px 48px rgba(10, 62, 82, 0.08);
+}
+
+.pcPlanLogo {
+  height: 28px;
+  filter: drop-shadow(0 10px 22px rgba(0, 183, 235, 0.18));
+}
+
+.pcPlanName {
+  margin-top: 10px;
+  font-weight: 900;
+  font-size: 18px;
+  color: #0a3e52;
+}
+
+.pcPlanPrice {
+  margin-top: 6px;
+  font-weight: 900;
+  color: rgba(0, 156, 200, 0.95);
+}
+
+.pcPlanCta {
+  margin-top: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 16px;
+  font-weight: 900;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(0, 183, 235, 0.95), rgba(0, 156, 200, 0.95));
+  box-shadow: 0 18px 40px rgba(0, 183, 235, 0.20);
+  cursor: pointer;
+}
+
+.pcCompareList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pcRow {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(10, 62, 82, 0.08);
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 14px 38px rgba(10, 62, 82, 0.06);
+}
+
+.pcRowTitle {
+  font-weight: 900;
+  color: #0a3e52;
+  margin-bottom: 10px;
+}
+
+.pcRowValues {
+  display: grid;
+  gap: 12px;
+}
+
+.pcCell {
+  background: rgba(0, 183, 235, 0.06);
+  border: 1px solid rgba(0, 183, 235, 0.10);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pcCellTag {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.25em 0.65em;
+  border-radius: 999px;
+  font-size: 0.82em;
+  font-weight: 900;
+  background: rgba(0, 183, 235, 0.14);
+  color: rgba(10, 62, 82, 0.85);
+}
+
+.pcCellValue {
+  font-weight: 900;
+}
+
+.pcCellValue.ok {
+  color: #0a3e52;
+}
+
+.pcCellValue.no {
+  color: rgba(10, 62, 82, 0.55);
+}
+
+@media (max-width: 900px) {
+
+  .pcPlansTop,
+  .pcRowValues {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 640px){
+  .pdTab{ min-width: 126px; }
+}
+
+/* ===== Mobile fixes (Stepper / acciones / barra de comparación) ===== */
+@media (max-width: 520px) {
+  /* 1) Stepper: evitar que "Pago" se corte (scroll suave horizontal) */
+  .planesStepper {
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding: 0 6px;
+    scrollbar-width: none;
+  }
+
+  .planesStepper::-webkit-scrollbar {
+    height: 0;
+  }
+
+  .planesStepper .step {
+    flex: 0 0 auto;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .planesStepper .step .dot {
+    width: 22px;
+    height: 22px;
+  }
+
+  .planesStepper .line {
+    flex: 0 0 28px;
+    width: 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pillActions { gap: 8px; }
+  .pillBtn { padding: 9px 12px; gap: 8px; }
+  .pillBtnIcon { width: 18px; height: 18px; }
+  .pillBtnLabel { font-size: 13px; font-weight: 900; }
+}
+
+@media (max-width: 520px) {
+  .compareBar { bottom: 10px; }
+
+  .compareBarInner {
+    width: calc(100vw - 18px);
+    padding: 8px 10px;
+    border-radius: 20px;
+  }
+
+  .comparePill { font-size: 12px; gap: 8px; }
+  .comparePill span { width: 22px; height: 22px; font-size: 12px; }
+
+  .compareRight { gap: 8px; }
+
+  .compareClear { padding: 8px 10px; font-size: 12px; }
+
+  .compareGo {
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.05;
+    white-space: normal;
+  }
+}
+
+/* =========================
+   API SELECT INPUT (Origen/Destino) - popover desktop + modal transparente mobile
+   ========================= */
+
+.asi-wrap { position: relative; width: 100%; }
+
+.asi-inputBtn{
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.asi-text{
+  display: block;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  color: rgba(50, 60, 70, .55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.asi-inputBtn.has-value .asi-text{
+  color: rgba(20, 30, 40, .88);
+  font-weight: 900;
+}
+
+/* Desktop popover */
+.asi-popover{
+  position: absolute;
+  left: 0;
+  top: calc(100% + 10px);
+  z-index: 99999;
+}
+
+/* Panel */
+.asi-panel{
+  width: 360px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.18);
+  border: 1px solid rgba(0,0,0,.08);
+  overflow: hidden;
+}
+
+.asi-head{
+  padding: 12px 12px 10px;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+
+.asi-title{
+  font-weight: 900;
+  color: rgba(20,30,40,.88);
+  margin-bottom: 8px;
+}
+
+.asi-search{
+  width: 100%;
+  border: 1px solid rgba(0,0,0,.10);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 800;
+  outline: none;
+}
+
+.asi-chips{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px 0;
+}
+
+.asi-chip{
+  border: 0;
+  cursor: pointer;
+  font-weight: 900;
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 8px 10px;
+  background: rgba(0, 157, 140, .12);
+  color: rgba(0, 120, 108, .95);
+}
+
+.asi-chipX{ margin-left: 6px; opacity: .7; }
+.asi-chipMore{ font-weight: 900; color: rgba(60,70,80,.55); padding: 8px 2px; }
+
+.asi-list{
+  max-height: 360px;
+  overflow: auto;
+  padding: 6px;
+}
+
+.asi-item{
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  border-radius: 14px;
+  padding: 10px 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.asi-item:hover{ background: rgba(0, 157, 140, .08); }
+.asi-item.is-active{ background: rgba(0, 157, 140, .14); }
+
+.asi-itemLabel{
+  font-weight: 900;
+  color: rgba(20,30,40,.86);
+}
+
+.asi-check{
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: #fff;
+}
+
+.asi-check.on{
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+}
+
+/* Footer */
+.asi-footer{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(0,0,0,.06);
+  background: #fff;
+}
+
+.asi-actions{ display: inline-flex; gap: 10px; }
+
+.asi-ghost{
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 900;
+  color: rgba(20,30,40,.75);
+  padding: 10px 10px;
+  border-radius: 12px;
+}
+
+.asi-ghost:hover{ background: rgba(0,0,0,.06); }
+
+.asi-ok{
+  border: 0;
+  cursor: pointer;
+  font-weight: 900;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--c-accent);
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(0,157,140,.22);
+}
+
+/* Mobile overlay (transparente) */
+.asi-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 999999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+
+.asi-sheet{ width: 100%; max-width: 520px; }
+.asi-panel.is-mobile{ width: 100%; border-radius: 18px; }
+
+@media (max-width: 680px){
+  .asi-popover{ display:none; }
+  .asi-panel{ width: 100%; }
+}
+
+.asi-badge{
+  margin-left: 10px;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.06);
+  color: rgba(20,30,40,.55);
+}
+
+/* ===== EDIT MODE (Home-like focus) en Planes ===== */
+
+.quoteEditBackdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 18, 26, 0.38);
+  backdrop-filter: blur(8px);
+  z-index: 9000; /* > navbar 1000 */
+}
+
+/* En desktop se queda inline, en mobile lo volvemos "bottom sheet" */
+@media (max-width: 520px){
+  .quotePillEditingMobile{
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9001;
+    margin: 0;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -20px 60px rgba(10, 62, 82, 0.25);
+    max-height: calc(100vh - 90px);
+    min-height: 65vh;
+    overflow: auto;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+}
+
+/* =========================================================
+   Scrollbar CONSISTENTE (Detalles/Comparación/Know)
+   - Misma scrollbar para .pdBody y .pkScroll
+   - Más sutil / clara como la de "Detalles"
+   - Sin flechas
+   ========================================================= */
+
+.pdBody,
+.pkScroll{
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(10, 62, 82, 0.22) transparent;
+}
+
+/* Chrome / Edge / Safari */
+.pdBody::-webkit-scrollbar,
+.pkScroll::-webkit-scrollbar{
+  width: 9px;
+  height: 9px;
+}
+
+.pdBody::-webkit-scrollbar-track,
+.pkScroll::-webkit-scrollbar-track{
+  background: transparent;            /* ✅ como Detalles: casi no se nota */
+  border-radius: 999px;
+}
+
+.pdBody::-webkit-scrollbar-thumb,
+.pkScroll::-webkit-scrollbar-thumb{
+  background: rgba(10, 62, 82, 0.18); /* ✅ más claro/sutil */
+  border-radius: 999px;
+
+  /* “aire” alrededor del thumb para que parezca más fino */
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  background-clip: padding-box;
+}
+
+.pdBody::-webkit-scrollbar-thumb:hover,
+.pkScroll::-webkit-scrollbar-thumb:hover{
+  background: rgba(10, 62, 82, 0.26);
+}
+
+/* ✅ quitar flechas/botones */
+.pdBody::-webkit-scrollbar-button,
+.pkScroll::-webkit-scrollbar-button{
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* ✅ SOLO en ValidarVoucher: quitar el border-radius inferior del navbar */
+#Planes-seccion .cs-navbar {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+.planRatingMini{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:4px;
+}
+
+.planStarsWrap{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+}
+
+.planStars{
+  display:inline-flex;
+  gap:3px;
+  font-size:13px;  /* pequeño para espacios reducidos */
+  line-height:1;
+}
+
+.planScore{
+  font-size:11px;  /* número más pequeño */
+  opacity:.85;
+  line-height:1;
+}
+
+.planReviewsHover{
+  position:absolute;
+  left:0;
+  top:100%;
+  margin-top:6px;
+  padding:6px 8px;
+  border-radius:10px;
+  font-size:12px;
+  white-space:nowrap;
+  background:rgba(0,0,0,.75);
+  color:#fff;
+  opacity:0;
+  transform:translateY(-4px);
+  pointer-events:none;
+  transition:opacity .15s ease, transform .15s ease;
+  z-index:20;
+}
+
+.planStarsWrap:hover .planReviewsHover{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ✅ Fuerza que el nombre y el rating queden en columna (rating debajo) */
+.planBrandMeta{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* ✅ Rating en su propia línea */
+.planRatingMini{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:4px;
+  margin-left: 5px;
+  width:100%;
+}
+
+/* ✅ Estrellas amarillas */
+.planStars{
+  display:inline-flex;
+  gap:3px;
+  font-size:13px;
+  line-height:1;
+  color: #F5C518; /* amarillo tipo estrellas */
+}
+
+/* (Opcional) el número 4.2 más sobrio */
+.planScore{
+  font-size:11px;
+  opacity:.85;
+  line-height:1;
+  color: inherit;
+}
