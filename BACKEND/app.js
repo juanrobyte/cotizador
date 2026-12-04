@@ -19,9 +19,13 @@ const planesAdminRoutes = require("./routes/planesAdmin");
 const descuentosAdminRoutes = require("./routes/descuentosAdmin");
 const pagosAdminRoutes = require("./routes/pagosAdmin");
 const dashboardAdminRoutes = require("./routes/dashboardAdmin");
+const siteConfigRoutes = require("./routes/siteConfig");
 
 const app = express();
 const PORT = process.env.PORT || 9344;
+const HOST = process.env.HOST || "0.0.0.0";
+// Apache terminates HTTPS and connects through the loopback interface.
+app.set("trust proxy", "loopback");
 
 // ✅ Ruta absoluta fija a /backend/uploads
 const UPLOADS_DIR = path.join(__dirname, "uploads");
@@ -66,6 +70,7 @@ app.use("/api", pagosRoutes);
 app.use("/api", paypalRoutes);
 app.use("/api", trackingRoutes);
 app.use("/api", monedasRoutes);
+app.use("/api", siteConfigRoutes);
 app.use("/api/vouchers", vouchersRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api", usersRoutes);
@@ -97,6 +102,6 @@ app.use((req, res) => {
   res.status(404).json({ ok: false, error: "Ruta no encontrada" });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, HOST, () => {
   console.log(`Server is running on port ${PORT}`);
 });

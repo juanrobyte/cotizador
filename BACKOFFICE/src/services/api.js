@@ -94,6 +94,23 @@ export async function logout(token) {
   return { ok: true };
 }
 
+export async function getSiteConfigAdmin(token) {
+  return request(`/site-config_admin`, { token });
+}
+
+export async function saveSiteConfigAdmin(token, config) {
+  return request(`/site-config_admin`, { method: "PUT", token, body: { config } });
+}
+
+export async function uploadSiteAsset(token, file) {
+  const form = new FormData();
+  form.append("file", file);
+  const res = await fetch(`${API_BASE}/site-config_admin/assets`, { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: form });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data?.error || "Error subiendo archivo");
+  return data;
+}
+
 // --- USUARIOS / ROLES ---
 export async function listRoles(token) {
   return request(`/roles`, { token });

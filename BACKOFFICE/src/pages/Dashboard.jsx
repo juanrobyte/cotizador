@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 
 import Sidebar from "../partials/Sidebar";
 import Header from "../partials/Header";
-import Banner from "../partials/Banner";
 import { useAuth } from "../utils/AuthContext";
 import * as api from "../services/api";
 import { notifyError, notifySuccess } from "../utils/notify";
@@ -214,7 +213,6 @@ function Dashboard() {
           </div>
         </main>
 
-        <Banner />
       </div>
     </div>
   );

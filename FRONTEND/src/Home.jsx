@@ -37,6 +37,7 @@ import {
 } from "./services/tracking";
 
 import HomePromoCarousel from "./components/HomePromoCarousel";
+import { useSiteConfig, DEFAULT_CONFIG } from "./siteConfig.jsx";
 
 const promoSlides = [
   { kicker: "Coberturas flexibles", title: "Viaja con respaldo desde el primer minuto", body: "Cotiza planes claros, elige coberturas y recibe tu voucher digital sin papeleo." },
@@ -55,6 +56,7 @@ const slides = [
 ];
 
 export default function Home() {
+  const { config, assetUrl } = useSiteConfig();
   const API = import.meta.env.VITE_API_URL?.replace(/\/+$/, "") || "";
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
@@ -80,6 +82,21 @@ export default function Home() {
   const emailRef = useRef(null);
   const telRef = useRef(null);
   const cuponRef = useRef(null);
+
+  const configuredHeroDesktop = (config.assets?.heroDesktop || []).map((item) => ({ ...item, src: assetUrl(item?.src || item?.url) })).filter((item) => item.src || item.title);
+  const configuredHeroMobile = (config.assets?.heroMobile || []).map((item) => ({ ...item, src: assetUrl(item?.src || item?.url) })).filter((item) => item.src || item.title);
+  const configuredPromoDesktop = (config.assets?.promoDesktop || []).map((item) => ({ ...item, src: assetUrl(item?.src || item?.url) })).filter((item) => item.src || item.title);
+  const configuredPromoMobile = (config.assets?.promoMobile || []).map((item) => ({ ...item, src: assetUrl(item?.src || item?.url) })).filter((item) => item.src || item.title);
+  const configuredSteps = (config.assets?.steps || []).map((item) => ({ ...item, src: assetUrl(item?.src || item?.url) })).filter((item) => item.src || item.title);
+  const heroSlides = configuredHeroDesktop.length ? configuredHeroDesktop : slides;
+  const heroSlidesMobile = configuredHeroMobile.length ? configuredHeroMobile : heroSlides;
+  const promoSlidesActive = configuredPromoDesktop.length ? configuredPromoDesktop : promoSlides;
+  const promoSlidesMobileActive = configuredPromoMobile.length ? configuredPromoMobile : promoSlidesActive;
+  const stepItems = configuredSteps.length ? configuredSteps : DEFAULT_CONFIG.assets.steps;
+  const featureDesktop = assetUrl(config.assets?.featureDesktop || config.assets?.featureMobile);
+  const brandName = config.brand?.name || "Tu Marca";
+  const shortName = config.brand?.shortName || "TM";
+  const content = config.content || {};
 
   const showError = (field, message) => {
     setFormError({ field, message });
@@ -359,15 +376,15 @@ export default function Home() {
       {/* HERO */}
       <div style={{ paddingTop: 22 }}>
         <HeroCarousel
-          slides={slides}
+          slides={heroSlides}
           intervalMs={4500}
-          slidesMobile={slides}
+          slidesMobile={heroSlidesMobile}
         />
       </div>
 
       {/* COMPARADOR */}
       {/* FORMULARIO COTIZADOR (CSS puro) */}
-      <section className="cotizador-wrap">
+      <section className="cotizador-wrap" id="cotizar">
         {resumeState ? (
           <div className="quote-resume">
             <div>
@@ -392,13 +409,13 @@ export default function Home() {
               <span className="cotizador-dot" />
               <span className="cotizador-dot" />
             </span>
-            <span className="cotizador-title">¡COTIZA EN MINUTOS SIN LLAMADAS Y SIN PAPELEO!</span>
+            <span className="cotizador-title">{content.heroSubtitle || "¡COTIZA EN MINUTOS SIN LLAMADAS Y SIN PAPELEO!"}</span>
           </div>
 
           <div className="cotizador-body">
             <div className="cotizador-intro">
               <div>
-                <h1>Encuentra tu asistencia de viaje</h1>
+                <h1>{content.heroTitle || "Encuentra tu asistencia de viaje"}</h1>
                 {/* <span className="cotizador-kicker">Sin llamadas y sin papeleo</span> */}
               </div>
             </div>
@@ -587,13 +604,13 @@ export default function Home() {
 
       {/* TÍTULO DEBAJO DEL COTIZADOR */}
       <section className="homeHeadlineWrap">
-        <h2 className="homeHeadline">TU TRANQUILIDAD COMIENZA AQUÍ</h2>
+        <h2 className="homeHeadline">{content.headline || "TU TRANQUILIDAD COMIENZA AQUÍ"}</h2>
       </section>
 
       <section style={{ marginTop: 10 }}>
         <HomePromoCarousel
-          slides={promoSlides}
-          slidesMobile={promoSlidesMobile}
+          slides={promoSlidesActive}
+          slidesMobile={promoSlidesMobileActive}
           autoPlayMs={4500}
         />
       </section>
@@ -602,46 +619,18 @@ export default function Home() {
       <section className="homeSteps">
         <div className="homeSteps-inner">
           <header className="homeSteps-head">
-            <h2 className="homeSteps-title">ADQUIERE TU SEGURO DE VIAJE</h2>
-            <h3 className="homeSteps-subtitle">FÁCIL Y SIN PAPELEO</h3>
+            <h2 className="homeSteps-title">{content.stepsTitle || "ADQUIERE TU SEGURO DE VIAJE"}</h2>
+            <h3 className="homeSteps-subtitle">{content.stepsSubtitle || "FÁCIL Y SIN PAPELEO"}</h3>
           </header>
 
           <div className="homeSteps-grid">
-            <article className="homeStep">
-              <span className="homeStep-iconText" aria-hidden="true">01</span>
-              <h4 className="homeStep-h">Ingresa tus datos</h4>
-              <p className="homeStep-p">
-                Solo necesitas la información básica: fechas y destinos. ¡Nada
-                de trámites largos!
-              </p>
-            </article>
-
-            <article className="homeStep">
-              <span className="homeStep-iconText" aria-hidden="true">02</span>
-              <h4 className="homeStep-h">Compara opciones</h4>
-              <p className="homeStep-p">
-                Te recomendaremos los mejores planes que se ajusten a tus
-                necesidades.
-              </p>
-            </article>
-
-            <article className="homeStep">
-              <span className="homeStep-iconText" aria-hidden="true">03</span>
-              <h4 className="homeStep-h">Paga tu seguro</h4>
-              <p className="homeStep-p">
-                Realiza el pago de manera rápida y segura. No más procesos
-                engorrosos.
-              </p>
-            </article>
-
-            <article className="homeStep">
-              <span className="homeStep-iconText" aria-hidden="true">04</span>
-              <h4 className="homeStep-h">Recibe tu voucher</h4>
-              <p className="homeStep-p">
-                Recibe el comprobante en tu correo electrónico de inmediato, sin
-                complicaciones.
-              </p>
-            </article>
+            {stepItems.map((item, idx) => (
+              <article className="homeStep" key={`${item.title || "step"}-${idx}`}>
+                {item.src ? <img className="homeStep-icon" src={item.src} alt={item.alt || item.title || "Paso"} /> : <span className="homeStep-iconText" aria-hidden="true">{item.icon || String(idx + 1).padStart(2, "0")}</span>}
+                <h4 className="homeStep-h">{item.title || item.alt || `Paso ${idx + 1}`}</h4>
+                <p className="homeStep-p">{item.body || item.description || "Configura este bloque desde el administrador."}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -651,68 +640,22 @@ export default function Home() {
         <div className="homeRazones-inner">
           {/* Header (5 + título en la MISMA LÍNEA como Figma) */}
           <header className="homeRazones-headTop">
-            <div className="homeRazones-five">5</div>
+            <div className="homeRazones-five">{config.sections.reasons.length}</div>
 
-            <h2 className="homeRazones-titleTop">
-              <span className="homeRazones-titleStrong">RAZONES CLAVE</span>{" "}
-              <span className="homeRazones-titleLight">
-                PARA ELEGIR EL MEJOR SEGURO
-              </span>
-              <br />
-              <span className="homeRazones-titleLight">DE VIAJE CON </span>
-              <span className="homeRazones-brand">TU MARCA</span>{" "}
-              <span className="homeRazones-titleLight">HOY MISMO</span>
-            </h2>
+            <h2 className="homeRazones-titleTop">{content.reasonsTitle}</h2>
           </header>
 
           <div className="homeRazones-body">
             <div className="homeRazones-left">
-              <div className="homeRazones-placeholder" aria-label="Tu Marca">
-                <span className="homeRazones-placeholderMark">TM</span>
-                <strong>Tu Marca</strong>
-                <small>Asistencia digital para viajeros</small>
+              <div className="homeRazones-placeholder" aria-label={brandName}>
+                {featureDesktop ? <picture><source media="(max-width: 860px)" srcSet={assetUrl(config.assets.featureMobile) || featureDesktop} /><img src={featureDesktop} alt={brandName} className="homeRazones-girl" draggable="false" /></picture> : <span className="homeRazones-placeholderMark">{shortName}</span>}
+                <strong>{brandName}</strong>
+                <small>{content.featureCaption}</small>
               </div>
             </div>
 
             {/* Derecha: acordeón */}
-            <RazonesAccordion
-              items={[
-                {
-                  key: "medica",
-                  icon: "01",
-                  titleBold: "Cobertura Médica:",
-                  titleMuted: "No te arriesgues, protege tu salud",
-                  body: "Protege tu salud y viaja sin preocupaciones. No viajes sin cobertura médica. Enfrentar una emergencia en otro país puede ser costoso y estresante. Asegúrate de elegir un seguro que cubra tratamientos y condiciones preexistentes, para que puedas disfrutar de tu viaje sin sorpresas.",
-                },
-                {
-                  key: "cancelacion",
-                  icon: "02",
-                  titleBold: "Cancelación e Interrupción del Viaje:",
-                  titleMuted: "Tranquilidad frente a lo inesperado",
-                  body: "Los imprevistos suceden, y tener que cancelar un viaje puede ser emocional y financieramente muy difícil. Asegúrate de que las opciones que elijas incluyan cobertura para cancelaciones e interrupciones, para que puedas recuperar tu dinero si algo ocurre. Solo necesitas adquirir el seguro antes de reservar tu paquete turístico, boletos, hoteles y demás. No dejes que la falta de protección te cueste caro, elige siempre estar respaldado.",
-                },
-                {
-                  key: "equipaje",
-                  icon: "03",
-                  titleBold: "Cobertura de Equipaje:",
-                  titleMuted: "No pierdas tus pertenencias más valiosas",
-                  body: "La pérdida de equipaje, el robo o los daños pueden arruinar cualquier aventura. Con Tu Marca, puedes elegir entre diferentes asistencias que ofrecen protección para tus pertenencias y aseguran compensación adecuada si algo ocurre. Viaja tranquilo, sabiendo que tu equipaje está cubierto.",
-                },
-                {
-                  key: "repatriaciones",
-                  icon: "04",
-                  titleBold: "Repatriaciones:",
-                  titleMuted: "Seguridad en Situaciones Críticas",
-                  body: "Nadie quiere pensar en lo peor, pero estar preparado es esencial. Asegúrate de que tu seguro incluya la evacuación de emergencia médica y la repatriación en caso de fallecimiento. Esto te garantiza que estarás cubierto en momentos difíciles.",
-                },
-                {
-                  key: "exclusiones",
-                  icon: "05",
-                  titleBold: "Exclusiones y Limitaciones:",
-                  titleMuted: "Elimina sorpresas y toma decisiones informadas",
-                  body: "Sabemos lo importante que es saber exactamente qué estás comprando. Lee las exclusiones y limitaciones de la póliza. Saber lo que está y no está cubierto te permite elegir con confianza y evitar sorpresas.",
-                },
-              ]}
+            <RazonesAccordion items={config.sections.reasons.map((item, index) => ({...item, key: String(index), icon: String(index + 1).padStart(2, "0")}))}
             />
           </div>
         </div>
@@ -721,7 +664,7 @@ export default function Home() {
       {/* SECCIÓN ¿QUIERES SABER MÁS? (GRADIENTE + 2 CARDS) */}
       <section className="homeSaberMas">
         <div className="homeSaberMas-inner">
-          <h2 className="homeSaberMas-title">¿QUIERES SABER MÁS?</h2>
+          <h2 className="homeSaberMas-title">{content.learnMoreTitle}</h2>
 
           <div className="homeSaberMas-grid">
             <a className="homeSaberMas-card" href="/blog" aria-label="Blog">
@@ -743,44 +686,22 @@ export default function Home() {
       <section className="homeFaqSponsors">
         <div className="homeFaqSponsors-inner">
           {/* Sponsors */}
-          <h3 className="homeFaqSponsors-title">ALIADOS Y PROVEEDORES CONFIGURABLES</h3>
+          <h3 className="homeFaqSponsors-title">{content.sponsorsTitle}</h3>
 
           <div className="homeFaqSponsors-logos" aria-label="Marcas aliadas">
-            {["Proveedor A", "Proveedor B", "Proveedor C", "Proveedor D", "Proveedor E", "Proveedor F"].map((name) => (
-              <div className="homeFaqSponsors-logo homeFaqSponsors-logoText" key={name}>{name}</div>
+            {config.assets.sponsors.map((item, idx) => (
+              <div className="homeFaqSponsors-logo homeFaqSponsors-logoText" key={idx}>
+                {item.src || item.url ? <img src={assetUrl(item.src || item.url)} alt={item.alt || item.title || "Aliado"} style={{maxWidth: "100%", maxHeight: 80, objectFit: "contain"}} /> : item.title}
+                {item.src && item.title ? <span>{item.title}</span> : null}
+                {item.body ? <small>{item.body}</small> : null}
+              </div>
             ))}
           </div>
 
           {/* FAQ */}
-          <h2 className="homeFaq-title">PREGUNTAS FRECUENTES</h2>
+          <h2 className="homeFaq-title">{content.faqTitle}</h2>
 
-          <HomeFaqAccordion
-            items={[
-              {
-                q: "¿Por qué debo comprar mi seguro con anticipación?",
-                a: "Comprar el seguro con anticipación te permite elegir mejores opciones y evitar costos altos. Además, te protege si debes cancelar el viaje por una emergencia, asegurándote el reembolso siempre que la póliza incluya cobertura de cancelación.",
-              },
-              {
-                q: "¿Qué pasa si mi viaje incluye actividades de riesgo?",
-                a: "Si planeas actividades de aventura (como esquí o buceo), verifica si están cubiertas. Muchas pólizas no incluyen deportes extremos y requieren un seguro adicional para cubrirlos.",
-              },
-              {
-                q: "¿Puedo comprar un seguro de viaje si ya estoy en mi destino?",
-                a: "Sí, pero muchas aseguradoras aplican un período de carencia de 5 días antes de que el seguro entre en vigencia, durante el cual no estarás cubierto. Además, algunas compañías no venden seguros una vez que ya estés en el destino, por lo que es importante que consultes antes de comprar.",
-              },
-              {
-                q: "¿El seguro de viaje cubre enfermedades preexistentes?",
-                a: "Generalmente, las enfermedades preexistentes no están cubiertas, pero algunas pólizas ofrecen una cobertura limitada. Verifica el límite de cobertura que ofrecen las distintas opciones y si es posible incluir estas condiciones pagando un costo adicional. Asegúrate de revisar bien las exclusiones para evitar sorpresas.",
-              },
-              {
-                q: "¿Qué pasa si mi viaje se extiende más de lo planeado?",
-                a: "Puedes extender la póliza previa autorización. Para ello, comunícate con nosotros al menos 72 horas antes del vencimiento y espera nuestra confirmación.",
-              },
-              {
-                q: "¿Cómo hago para cancelar un voucher que compré?",
-                a: "Si el servicio no ha comenzado, puedes modificarlo o cancelarlo. Una vez iniciada la vigencia, no es posible cancelar el seguro. Contacta a nuestro equipo de Atención al Cliente para más detalles.",
-              },
-            ]}
+          <HomeFaqAccordion items={config.sections.faqs}
           />
         </div>
       </section>
@@ -791,71 +712,16 @@ export default function Home() {
           <header className="homeOpiniones-head">
             <span className="homeOpiniones-comillasText" aria-hidden="true">“</span>
             <h2 className="homeOpiniones-title">
-              LO QUE OPINAN SOBRE NOSOTROS
+              {content.testimonialsTitle}
             </h2>
           </header>
 
           <div className="homeOpiniones-grid">
-            <article className="homeOpinionCard">
-              <div className="homeOpinionAvatar">TM</div>
-
-              <div className="homeOpinionStars">
-                <span aria-label="5 estrellas">★★★★★</span>
-              </div>
-
-              <p className="homeOpinionText">
-                Contraté mi seguro de viaje y nunca había sido tan sencillo. La
-                página web es súper intuitiva y me guió paso a paso en todo el
-                proceso. En pocos minutos tenía mi póliza y la tranquilidad de
-                saber que estoy cubierto en mi próximo viaje. ¡Recomendadísima!
-              </p>
-            </article>
-
-            <article className="homeOpinionCard">
-              <div className="homeOpinionAvatar">TM</div>
-
-              <div className="homeOpinionStars">
-                <span aria-label="5 estrellas">★★★★★</span>
-              </div>
-
-              <p className="homeOpinionText">
-                Tuve una duda antes de contratar el seguro y el equipo de
-                atención al cliente fue increíble. Me atendieron de manera
-                rápida y amable, resolviendo todas mis preguntas. ¡Se nota que
-                se preocupan por sus clientes!
-              </p>
-            </article>
-
-            <article className="homeOpinionCard">
-              <div className="homeOpinionAvatar">TM</div>
-
-              <div className="homeOpinionStars">
-                <span aria-label="5 estrellas">★★★★★</span>
-              </div>
-
-              <p className="homeOpinionText">
-                Soy un viajero frecuente y he probado varias plataformas para
-                contratar seguros de viaje. Sin duda, esta es la más sencilla y
-                rápida. La contratación en línea es muy ágil y la asistencia al
-                cliente está disponible las 24 horas. ¡Muy satisfecho!
-              </p>
-            </article>
-
-            <article className="homeOpinionCard">
-              <div className="homeOpinionAvatar">TM</div>
-
-              <div className="homeOpinionStars">
-                <span aria-label="5 estrellas">★★★★★</span>
-              </div>
-
-              <p className="homeOpinionText">
-                Por fin un servicio donde contratar un seguro de viaje es una
-                experiencia agradable. La página es muy visual y el proceso de
-                compra es muy intuitivo. Además, me encantó que pude
-                personalizar mi póliza según mis necesidades. ¡La recomiendo al
-                100%!
-              </p>
-            </article>
+            {config.sections.testimonials.map((item, idx) => <article className="homeOpinionCard" key={idx}>
+              <div className="homeOpinionAvatar">{item.name || shortName}</div>
+              <div className="homeOpinionStars"><span aria-label="5 estrellas">★★★★★</span></div>
+              <p className="homeOpinionText">{item.body}</p>
+            </article>)}
           </div>
         </div>
       </section>

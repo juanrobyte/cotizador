@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "../styles/Navbar.css";
+import { useSiteConfig } from "../siteConfig.jsx";
 
 const Navbar = ({
   // Soporta modo controlado (si ya lo manejas desde arriba)
@@ -7,6 +8,10 @@ const Navbar = ({
   setMenuVisible,
   notSticky = false,
 }) => {
+  const { config, assetUrl } = useSiteConfig();
+  const brandName = config.brand?.name || "Tu Marca";
+  const shortName = config.brand?.shortName || "TM";
+  const navLogo = assetUrl(config.assets?.navLogo || config.brand?.logoUrl);
   const [internalOpen, setInternalOpen] = useState(false);
 
   const isControlled =
@@ -79,10 +84,7 @@ const Navbar = ({
     >
       <div className="cs-navbar__inner">
         <a className="cs-navbar__brand" href="/" aria-label="Inicio">
-          <span className="brand-wordmark" aria-label="Tu Marca">
-            <span className="brand-wordmark__mark">TM</span>
-            <span className="brand-wordmark__text">Tu Marca</span>
-          </span>
+          {navLogo ? <img className="cs-navbar__logo" src={navLogo} alt={brandName} /> : <span className="brand-wordmark" aria-label={brandName}><span className="brand-wordmark__mark">{shortName}</span><span className="brand-wordmark__text">{brandName}</span></span>}
         </a>
 
         {/* Acciones */}
@@ -126,10 +128,7 @@ const Navbar = ({
                   onClick={closeMenu}
                   aria-label="Ir al inicio"
                 >
-                  <span className="brand-wordmark brand-wordmark--mini" aria-label="Tu Marca">
-                    <span className="brand-wordmark__mark">TM</span>
-                    <span className="brand-wordmark__text">Tu Marca</span>
-                  </span>
+                  {navLogo ? <img src={navLogo} alt={brandName} className="cs-dd__homeLogo" draggable={false} /> : <span className="brand-wordmark brand-wordmark--mini" aria-label={brandName}><span className="brand-wordmark__mark">{shortName}</span><span className="brand-wordmark__text">{brandName}</span></span>}
                 </a>
 
                 <button

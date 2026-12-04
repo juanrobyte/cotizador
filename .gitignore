@@ -1,3 +1,6 @@
 **/.env
 **/node_modules/
 **/node_modules/**/*
+
+# Runtime uploads may contain private payment receipts and user assets.
+/BACKEND/uploads/

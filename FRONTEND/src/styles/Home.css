@@ -688,7 +688,7 @@
   border-radius: 0 0 44px 44px;
   /* similar a la imagen */
   padding: 56px 44px 54px;
-  background: linear-gradient(180deg, #f59e0b 0%, #1d4ed8 100%);
+  background: var(--site-background, #fff7ed);
   /* tu gradiente */
   overflow: hidden;
   position: relative;
@@ -811,7 +811,7 @@
 
 .homeSteps-title {
   margin: 0;
-  color: #ffffff;
+  color: var(--site-on-background, #170b24);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -820,7 +820,7 @@
 
 .homeSteps-subtitle {
   margin: 10px 0 0;
-  color: #ffffff;
+  color: var(--site-on-background, #170b24);
   font-weight: 900;
   /* “FÁCIL Y SIN PAPELEO” se ve más pesado */
   letter-spacing: 0.06em;
@@ -865,7 +865,7 @@
 
 .homeStep-h {
   margin: 0;
-  color: #ffffff;
+  color: var(--site-on-surface, #170b24);
   font-weight: 800;
   font-size: 18px;
 }
@@ -1300,7 +1300,7 @@
     max-width: none;
     margin: 0;
     padding: 56px 44px 70px;
-    background: linear-gradient(180deg, #f59e0b 0%, #1d4ed8 100%);
+    background: var(--site-background, #fff7ed);
     position: relative;
     overflow: hidden;
   }
@@ -1499,7 +1499,7 @@
   max-width: none;
   margin: 0;
   padding: 56px 44px 70px;
-  background: linear-gradient(180deg, #f59e0b 0%, #1d4ed8 100%);
+  background: var(--site-background, #fff7ed);
   position: relative;
   overflow: hidden;
 }

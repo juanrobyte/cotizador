@@ -1,7 +1,13 @@
 import React, { useState } from "react";
 import "../styles/Footer.css";
+import { useSiteConfig } from "../siteConfig.jsx";
 
 export default function Footer() {
+  const { config, assetUrl } = useSiteConfig();
+  const brandName = config.brand?.name || "Tu Marca";
+  const shortName = config.brand?.shortName || "TM";
+  const footerLogo = assetUrl(config.assets?.footerLogo || config.brand?.footerLogoUrl || config.assets?.navLogo || config.brand?.logoUrl);
+  const contact = config.contact;
   const [email, setEmail] = useState("");
 
   const onSubmit = (e) => {
@@ -13,10 +19,7 @@ export default function Footer() {
     <footer className="cs-footer">
       <div className="cs-footer__wrap">
         <div className="cs-footer__brand">
-          <span className="footer-wordmark" aria-label="Tu Marca">
-            <span className="footer-wordmark__mark">TM</span>
-            <span className="footer-wordmark__text">Tu Marca</span>
-          </span>
+          {footerLogo ? <img className="cs-footer__logo" src={footerLogo} alt={brandName} /> : <span className="footer-wordmark" aria-label={brandName}><span className="footer-wordmark__mark">{shortName}</span><span className="footer-wordmark__text">{brandName}</span></span>}
         </div>
 
         {/* Centro: Compañía + Atención */}
@@ -36,25 +39,25 @@ export default function Footer() {
               <div className="cs-footer__info">
                 <div className="cs-footer__contactRow">
                   <span className="cs-footer__iconText" aria-hidden="true">TEL</span>
-                  <span>+57 300 000 0000</span>
+                  <span>{contact.phone}</span>
                 </div>
 
                 <div className="cs-footer__contactRow">
                   <span className="cs-footer__iconText" aria-hidden="true">WA</span>
-                  <span>+57 300 000 0000</span>
+                  <span>{contact.whatsapp}</span>
                 </div>
 
                 <div className="cs-footer__infoRow cs-footer__muted">
-                  <span>Lunes a viernes</span>
-                  <span>8:00 am - 4:00 pm</span>
+                  <span>{contact.weekdays}</span>
+                  <span>{contact.weekdayHours}</span>
                 </div>
 
                 <div className="cs-footer__infoRow cs-footer__muted">
-                  <span>Sábados, domingos y feriados</span>
+                  <span>{contact.weekends}</span>
                 </div>
 
                 <div className="cs-footer__infoRow cs-footer__muted">
-                  <span>9:00 am - 3:00 pm</span>
+                  <span>{contact.weekendHours}</span>
                 </div>
               </div>
             </div>
@@ -86,11 +89,11 @@ export default function Footer() {
           <div className="cs-footer__social">
             <span className="cs-footer__socialText">SÍGUENOS:</span>
 
-            <a className="cs-footer__socialBtn" href="https://instagram.com" target="_blank" rel="noreferrer">
+            <a className="cs-footer__socialBtn" href={contact.instagram || undefined} target="_blank" rel="noreferrer">
               <span aria-hidden="true">IG</span>
             </a>
 
-            <a className="cs-footer__socialBtn" href="https://facebook.com" target="_blank" rel="noreferrer">
+            <a className="cs-footer__socialBtn" href={contact.facebook || undefined} target="_blank" rel="noreferrer">
               <span aria-hidden="true">FB</span>
             </a>
           </div>
@@ -101,7 +104,7 @@ export default function Footer() {
       <div className="cs-footer__bottom">
         <div className="cs-footer__bottomWrap">
           <span className="cs-footer__bottomLeft">
-            Tu Marca 2024. Todos los derechos
+            {brandName} {new Date().getFullYear()}. Todos los derechos
           </span>
 
           <a className="cs-footer__bottomCenter" href="/politicas-privacidad">

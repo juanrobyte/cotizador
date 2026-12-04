@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "../styles/HeroCarousel.css";
+import { useSiteConfig } from "../siteConfig.jsx";
 
 export default function HeroCarousel({
   slides = [],
@@ -114,7 +115,7 @@ export default function HeroCarousel({
           }`}
         >
           {current?.src ? (
-            <img className="hc-img" src={current.src} alt={current?.alt || ""} draggable={false} />
+            <><img className="hc-img" src={current.src} alt={current?.alt || ""} draggable={false} />{(current.title || current.body || current.cta) && <div className="hc-overlay"><HeroSlideContent slide={current} /></div>}</>
           ) : (
             <HeroSlideContent slide={current} />
           )}
@@ -127,7 +128,7 @@ export default function HeroCarousel({
             onAnimationEnd={onAnimEnd}
           >
             {incoming?.src ? (
-              <img className="hc-img" src={incoming.src} alt={incoming?.alt || ""} draggable={false} />
+              <><img className="hc-img" src={incoming.src} alt={incoming?.alt || ""} draggable={false} />{(incoming.title || incoming.body || incoming.cta) && <div className="hc-overlay"><HeroSlideContent slide={incoming} /></div>}</>
             ) : (
               <HeroSlideContent slide={incoming} />
             )}
@@ -166,17 +167,18 @@ export default function HeroCarousel({
 }
 
 function HeroSlideContent({ slide }) {
+  const { config } = useSiteConfig();
   return (
     <div className="hc-content">
       <div className="hc-copy">
-        <span className="hc-eyebrow">{slide?.eyebrow || "Tu Marca"}</span>
+        <span className="hc-eyebrow">{slide?.eyebrow || config.brand.name}</span>
         <h1>{slide?.title}</h1>
         <p>{slide?.body}</p>
-        <span className="hc-cta">{slide?.cta || "Cotizar ahora"}</span>
+        <a className="hc-cta" href="#cotizar">{slide?.cta || "Cotizar ahora"}</a>
       </div>
       <div className="hc-brandCard" aria-hidden="true">
-        <span>TM</span>
-        <strong>Tu Marca</strong>
+        <span>{config.brand.shortName}</span>
+        <strong>{config.brand.name}</strong>
         <small>White label</small>
       </div>
     </div>

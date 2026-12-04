@@ -1,3 +1,4 @@
+import { useSiteConfig } from "../siteConfig.jsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 /**
@@ -15,6 +16,7 @@ export default function HomePromoCarousel({
   pauseOnHover = true,
   mobileBp = 820,
 }) {
+  const { config } = useSiteConfig();
   const [page, setPage] = useState(0);
   const [perView, setPerView] = useState(2);
   const [isHover, setIsHover] = useState(false);
@@ -177,11 +179,13 @@ export default function HomePromoCarousel({
               <div className="promoCarousel-card">
                 {s.src ? (
                   <img src={s.src} alt={s.alt || `Banner ${idx + 1}`} className="promoCarousel-img" draggable="false" />
-                ) : (
+                ) : null}
+                {(s.title || s.body || s.cta || !s.src) && (
                   <div className="promoCarousel-copy">
-                    <span>{s.kicker || "Tu Marca"}</span>
+                    <span>{s.kicker || config.brand.name}</span>
                     <strong>{s.title}</strong>
                     <p>{s.body}</p>
+                    {s.cta && <a href="#cotizar">{s.cta}</a>}
                   </div>
                 )}
               </div>

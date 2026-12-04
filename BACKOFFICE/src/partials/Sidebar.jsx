@@ -441,6 +441,46 @@ function Sidebar({ sidebarOpen, setSidebarOpen, variant = "default" }) {
               <li>
                 <NavLink
                   end
+                  to="/configuracion-sitio"
+                  className={({ isActive }) => getItemClass(isActive)}
+                >
+                  {({ isActive }) => (
+                    <>
+                      <div className={getIconWrapClass(isActive)}>
+                        <svg
+                          className={getIconClass(isActive)}
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <circle cx="13.5" cy="6.5" r="2.5" />
+                          <circle cx="17.5" cy="13.5" r="2.5" />
+                          <circle cx="8" cy="14" r="3" />
+                          <path d="M2 12C2 6.48 6.48 2 12 2s10 4.48 10 10c0 4.42-3.58 8-8 8h-1.5a2.5 2.5 0 0 0-2.5 2.5" />
+                        </svg>
+                      </div>
+                      <span className={labelBase}>Configuración del sitio web</span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 rounded-xl"
+                          style={{
+                            boxShadow:
+                              "0 0 0 1px var(--color-accent-2), 0 18px 40px -22px var(--color-accent-2)",
+                          }}
+                        />
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  end
                   to="/trazabilidad"
                   className={({ isActive }) => getItemClass(isActive)}
                 >

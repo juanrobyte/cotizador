@@ -23,6 +23,7 @@ import Planes from './pages/Planes';
 import Pagos from './pages/Pagos'
 import Descuentos from './pages/Descuentos';
 import Trazabilidad from './pages/Trazabilidad';
+import ConfiguracionSitio from './pages/ConfiguracionSitio';
 
 function App() {
 
@@ -50,6 +51,8 @@ function App() {
           <Route path="/pagos" element={<Pagos />} />
           <Route path="/descuentos" element={<Descuentos />} />
           <Route path="/trazabilidad" element={<Trazabilidad />} />
+          <Route path="/configuracion-sitio" element={<ConfiguracionSitio />} />
+          <Route path="/apariencia" element={<Navigate to="/configuracion-sitio" replace />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

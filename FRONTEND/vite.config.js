@@ -15,7 +15,7 @@ server: {
   allowedHosts: true,
   proxy: {
     "/api": {
-      target: "http://localhost:9344/",
+      target: process.env.API_PROXY_TARGET || "http://127.0.0.1:9345",
       changeOrigin: true,
       secure: true,
     },
